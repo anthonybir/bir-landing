@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+export const CONTACT_RATE_LIMIT_MESSAGE = 'Demasiadas solicitudes. Vuelve a intentarlo en unos minutos.';
 export const CONTACT_RETRY_MESSAGE = 'No pudimos confirmar el envío. Tu mensaje sigue aquí; puedes volver a intentarlo.';
 
 export const ContactSchema = z.object({

@@ -76,5 +76,6 @@ test('per-instance rate limit blocks the sixth request and provides retry guidan
   const response = await h.post(valid);
   assert.equal(response.status, 429);
   assert.equal(response.headers.get('Retry-After'), '900');
+  assert.deepEqual(await response.json(), { error: contract.CONTACT_RATE_LIMIT_MESSAGE });
   assert.equal(h.calls.length, 0);
 });
