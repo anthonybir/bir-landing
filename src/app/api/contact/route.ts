@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { headers } from 'next/headers';
-import { ContactSchema, CONTACT_RETRY_MESSAGE } from '@/lib/contact';
+import { ContactSchema, CONTACT_RATE_LIMIT_MESSAGE, CONTACT_RETRY_MESSAGE } from '@/lib/contact';
 
 // Rate limiting configuration
 const RATE_LIMIT_MAX = 5; // Max requests
@@ -50,7 +50,7 @@ export async function POST(request: Request) {
 
   if (isRateLimited(clientIp)) {
     return NextResponse.json(
-      { error: 'Demasiadas solicitudes. Por favor, intenta de nuevo más tarde.' },
+      { error: CONTACT_RATE_LIMIT_MESSAGE },
       { status: 429, headers: { 'Retry-After': '900' } }
     );
   }

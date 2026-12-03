@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 
-import { ContactSchema, CONTACT_RETRY_MESSAGE } from '@/lib/contact';
+import { ContactSchema, CONTACT_RATE_LIMIT_MESSAGE, CONTACT_RETRY_MESSAGE } from '@/lib/contact';
 
 interface FormData {
   nombre: string;
@@ -97,6 +97,10 @@ export default function ContactForm() {
         body: JSON.stringify({ ...JSON.parse(payload), submissionId: lastSubmission.current.id }),
         signal: AbortSignal.timeout(15000),
       });
+      if (response.status === 429) {
+        setSubmitError(CONTACT_RATE_LIMIT_MESSAGE);
+        return;
+      }
       const data = (await response.json()) as { error?: string; ok?: boolean };
       if (!response.ok || data.ok !== true) {
         setSubmitError(typeof data.error === 'string' ? data.error : CONTACT_RETRY_MESSAGE);
