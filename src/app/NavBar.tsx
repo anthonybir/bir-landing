@@ -67,7 +67,7 @@ export default function NavBar() {
         {/* Mobile toggle */}
         <button
           type="button"
-          className="menu-toggle flex h-11 w-11 items-center justify-center rounded-md text-gray-900 lg:hidden"
+          className="menu-toggle flex h-11 w-11 items-center justify-center text-gray-900 lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={isEnglish ? (open ? 'Close menu' : 'Open menu') : (open ? 'Cerrar menú' : 'Abrir menú')}
@@ -92,7 +92,7 @@ export default function NavBar() {
               key={l.href}
               href={l.href}
               aria-current={navCurrent(pathname, l)}
-              className={`block py-3 font-sans text-base text-gray-900 ${navCurrent(pathname, l) ? 'font-medium' : ''}`}
+              className={`block py-3 font-sans text-base text-gray-900 ${navCurrent(pathname, l) ? 'font-medium underline underline-offset-4' : ''}`}
               onClick={() => setOpenPath(null)}
             >
               {l.label}

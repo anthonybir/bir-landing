@@ -47,7 +47,7 @@ export default function Footer() {
               <BrandMark width={80} height={62} />
               <span className="site-wordmark">Anthony Bir</span>
             </Link>
-            <p className="mt-6 font-sans text-base leading-relaxed text-brand-cream-muted">
+            <p className="mt-6 font-sans text-base leading-relaxed text-gray-600">
               {t.blurb}
             </p>
           </div>
@@ -61,7 +61,7 @@ export default function Footer() {
                 </li>
               ))}
               <li className="footer-language">
-                <Link href={t.langSwitch.href} className="text-brand-cream-muted">
+                <Link href={t.langSwitch.href} className="text-gray-600">
                   {t.langSwitch.label}
                 </Link>
               </li>
@@ -79,12 +79,12 @@ export default function Footer() {
                   {t.whatsapp}
                 </a>
               </li>
-              <li className="text-brand-cream-muted">{t.location}</li>
+              <li className="text-gray-600">{t.location}</li>
             </ul>
           </div>
         </div>
 
-        <p className="footer-copyright font-sans text-xs text-brand-cream-muted">
+        <p className="footer-copyright font-sans text-xs">
           © {new Date().getFullYear()} Anthony Bir · Lambaré, Paraguay
         </p>
       </div>

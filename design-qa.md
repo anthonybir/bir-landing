@@ -1,3 +1,56 @@
+# Paper and ink review · 2026-12-14
+
+Reviewed the staged refresh on top of `7bc417a` in an isolated local production
+build. The September kit supplies the ink and paper palette. The site keeps its
+vector mark, Instrument Serif, Satoshi, layout, bilingual copy and motion.
+
+- **Pass** — `pnpm lint`, `pnpm test` (19 tests), `pnpm build` and
+  `git diff --cached --check`.
+- **Pass** — Chromium at 375, 1024 and 1440 px. Home, Historia, Servicios,
+  Contacto, Casos, Aula, Nosotros, IA gobernada, Blog, four posts and `/en`
+  had no document overflow. The lowest measured contrast for visible DOM
+  text against solid backgrounds was 4.77:1 on footer paper.
+- **Pass** — Inspected both sharing cards, the home lockup, English and Spanish
+  introductions, footers and ink bands. Verified the paper keyboard outline
+  on the dark link in `/nosotros`, contact anchor navigation in both languages,
+  secondary button hover and three clay field errors on empty submit.
+  Mobile menus opened and returned focus on Escape with normal and reduced
+  motion. The active ABN link was underlined.
+- **Not Proven** — Physical devices, other browser engines, contrast inside images,
+  full accessibility conformance, email delivery and deployed revision parity.
+  The local server returned 404 for the Vercel Analytics script.
+
+---
+
+# Ink and paper palette · 2026-09-15
+
+Scope: token values only, taken from the September 15 design-system kit
+(`Anthony Bir Design System.zip`). Adopted: sampled ink ramp, paper grounds and
+desaturated status colors. Not adopted, by founder decision: kit fonts
+(Cormorant Garamond, Jost), raster logos, soft shadows, reveal motion and the
+kit's identity taglines. Controls stay flat; content stays visible immediately.
+
+- Revision: `564cde4` plus the local change. No dependency changes.
+- Inputs: `src/app/globals.css`, `src/app/icon.svg`, `src/app/opengraph-image.tsx`,
+  `src/app/en/opengraph-image.tsx`, `README.md`, `tests/design-tokens.test.mjs`.
+- Palette: page `#f7f7f5`, raised `#ffffff`, ink `#1e2b39`, secondary `#5a6b7b`
+  (5.12:1 on page), footer `#efefec`, error `#8c3a34`. Kit brass `#a9762f` fails
+  (3.68:1) and ships darkened to `#855c26`. Kit muted `#7c8a97` (3.30:1) is not
+  used for text.
+- Pass: `pnpm lint`, `pnpm test` (13 tests, 3 new), `pnpm build`, `git diff --check`.
+- Pass: the new contrast test fails when `--gray-600` is set to the kit muted value.
+- Pass (dev server): home, footer, `/servicios` ink band, `/contacto` validation
+  and Open Graph card render the new computed colors; no console errors; home
+  has no document overflow at 375 px. Screenshots were inspected in the session
+  and not saved.
+- Limits: dev server only, not a production build at runtime. No contrast check
+  on images, hover or focus states beyond the token pairs in the test. Perceived
+  color on real screens and production parity: Not Proven.
+- Pass: after submit, all three invalid fields show the clay error border.
+- No commit, push or deployment performed.
+
+---
+
 # Anthony Bir identity refresh · 2026-09-08
 
 This entry supersedes earlier visual-theme acceptance below. Scope: founder-approved
