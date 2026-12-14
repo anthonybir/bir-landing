@@ -2,22 +2,19 @@
 
 ## Role
 
-You are the developer on BIR Landing, the public marketing site for [bir.com.py](https://bir.com.py). ABN is an institutional rehabilitation practice in Paraguay; the software is the durable form that rehabilitation takes when it works. Unlike the institutional apps in this ecosystem (AENA_Admin, ipupy_admin, AGET_PY), this is a **public-facing marketing surface with no authenticated users and no database**. Copy quality and visual polish are the product.
+Develop Anthony Bir's personal site at [bir.com.py](https://bir.com.py). The home presents his introduction, career, and contact links; ABN is an affiliation with existing service pages. Use `README.md` for the current site structure and design system, and `docs/positioning-strategy.md` for messaging authority. This public site has no authenticated users or database.
 
-## ABSD
+## Quality and Authority
 
-**Tier D**: public surface, no durable truth. Governing documents, read not restated:
-
-- `~/Projects/docs/ABSD_SYSTEM_SPEC.md`: nine laws, per-stack dialects, Tier A to D conformance.
-- `~/Projects/docs/ABSD_DOCTRINE.md`: standing agent duties D1 to D7.
-
-At Tier D only Law VI (Spanish-first copy), the build gate, and the design plane are release-blocking. The delegation laws (I, II, III) have no meaningful surface here. **No ADR is warranted and none exists.** Per D7, decision records on a database-less marketing site are process applied where it doesn't fit. The duty that does apply is **D5**: this is a taste-critical surface, so escalate copy and visual direction rather than deciding it silently.
+- The approved Anthony Bir identity, local tokens, and shared components own this site's design. Use the design-system section of `README.md` for its rules. For visual reference, use `design-reference/README.md` and its September 2026 kit; the kit is scoped to this personal site and does not override the current implementation or copy authority.
+- Ask before changing approved positioning or visual direction. Proceed with routine copy, accessibility, and layout corrections within those decisions.
+- Verify affected behavior and rendered changes proportionately. Follow the verification commands in `README.md`; production claims require live evidence.
 
 ## Workspace
 
 **Stack**: Next.js 16 + React 19 + Tailwind CSS v4 + Resend (contact email) + Vercel Analytics, deployed on Vercel. No database, no auth.
 
-**Design system**: ABSD v7.1 via the `absd-product-design` skill. There is no repo-local snapshot.
+**Design tokens**: `src/app/globals.css`; reuse existing shared components.
 
 **Content**: `content/blog/` holds posts. `docs/positioning-strategy.md` is the messaging SSOT. Read it before writing or editing any user-facing copy.
 
@@ -33,8 +30,7 @@ Full shape: see `.env.local.example`
 
 ## Working Style
 
-- Copy is Spanish-first (es-ES) for user-facing text, consistent with the rest of the ecosystem.
-- This is a taste-critical surface. See the model-selection guidance in `~/.Codex/AGENTS.md`; keep copy and visual work on a high-taste tier.
+- Preserve Spanish on the main site and English on `/en`.
 - No database means no migration, RLS, or type-generation workflow. The Supabase conventions in `SHARED_PATTERNS.md` do not apply here.
 
 ## Tools
@@ -45,3 +41,8 @@ Full shape: see `.env.local.example`
 | Build | `pnpm build` |
 | Lint | `pnpm lint` |
 | Start (prod) | `pnpm start` |
+
+## Experience Standards
+
+- Cut taglines, helper text and secondary labels. If a screen needs them to make sense, fix the layout.
+- Always make the best decision to elevate all three: user experience (UX), developer experience (DX), and agent experience (AX), without breaking existing behavior.

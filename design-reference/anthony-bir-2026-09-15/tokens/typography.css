@@ -1,0 +1,26 @@
+:root{
+  --font-display:"Cormorant Garamond",Georgia,serif;
+  --font-sans:"Jost","Helvetica Neue",Helvetica,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+
+  --weight-extralight:200;--weight-light:300;--weight-regular:400;--weight-medium:500;--weight-semibold:600;
+
+  /* Sizes — display ramp is serif, ui ramp is sans */
+  --text-display-1:76px;--text-display-2:56px;--text-display-3:42px;
+  --text-title:32px;--text-subtitle:24px;
+  --text-body-lg:19px;--text-body:16px;--text-body-sm:14px;--text-caption:12px;
+  --text-eyebrow:11px;
+
+  --leading-tight:1.06;--leading-display:1.14;--leading-snug:1.35;--leading-body:1.62;--leading-loose:1.8;
+
+  /* Tracking — the identity's signature is wide letterspacing on caps */
+  --track-signature:0.34em;--track-eyebrow:0.22em;--track-caps:0.14em;
+  --track-display:0.01em;--track-body:0.005em;--track-tight:-0.01em;
+
+  /* Composite roles */
+  --type-display:var(--weight-light) var(--text-display-1)/var(--leading-tight) var(--font-display);
+  --type-title:var(--weight-light) var(--text-title)/var(--leading-display) var(--font-display);
+  --type-body:var(--weight-light) var(--text-body)/var(--leading-body) var(--font-sans);
+  --type-eyebrow:var(--weight-light) var(--text-eyebrow)/1.4 var(--font-sans);
+  --type-mono:var(--weight-light) var(--text-body-sm)/1.5 var(--font-mono);
+}

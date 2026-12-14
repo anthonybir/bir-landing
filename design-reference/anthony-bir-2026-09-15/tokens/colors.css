@@ -1,0 +1,41 @@
+:root{
+  /* Ink — sampled from the identity sheet mark (#1e2b39) */
+  --ink-900:#131C25;--ink-800:#1E2B39;--ink-700:#2C3B4B;--ink-600:#3E4E5F;
+  --ink-500:#5A6B7B;--ink-400:#7C8A97;--ink-300:#A7B0B7;--ink-200:#B1B5B6;
+  --ink-100:#D6DAD9;--ink-050:#E7E9E8;
+  /* Paper — sampled from sheet ground and tile fills */
+  --paper-000:#FFFFFF;--paper-050:#FDFDFC;--paper-100:#F7F7F5;--paper-200:#EFEFEC;--paper-300:#E4E4E0;
+  /* Restrained semantic hues, desaturated to sit beside ink (see readme: Intentional additions) */
+  --moss-600:#3F6B57;--moss-050:#EDF2EF;
+  --brass-600:#A9762F;--brass-050:#F6F1E8;
+  --clay-600:#8C3A34;--clay-050:#F6EDEC;
+  --slate-600:#33566E;--slate-050:#EDF1F4;
+
+  /* Semantic aliases */
+  --text-primary:var(--ink-800);
+  --text-secondary:var(--ink-500);
+  --text-muted:var(--ink-400);
+  --text-inverse:var(--paper-050);
+  --text-link:var(--ink-800);
+  --text-link-hover:var(--ink-600);
+
+  --surface-page:var(--paper-100);
+  --surface-card:var(--paper-050);
+  --surface-raised:var(--paper-000);
+  --surface-sunken:var(--paper-200);
+  --surface-ink:var(--ink-800);
+  --surface-ink-deep:var(--ink-900);
+
+  --border-hairline:var(--ink-100);
+  --border-rule:var(--ink-200);
+  --border-strong:var(--ink-700);
+  --border-focus:var(--ink-800);
+
+  --accent-primary:var(--ink-800);
+  --accent-on-ink:var(--paper-100);
+
+  --status-success:var(--moss-600);--status-success-surface:var(--moss-050);
+  --status-warning:var(--brass-600);--status-warning-surface:var(--brass-050);
+  --status-danger:var(--clay-600);--status-danger-surface:var(--clay-050);
+  --status-info:var(--slate-600);--status-info-surface:var(--slate-050);
+}

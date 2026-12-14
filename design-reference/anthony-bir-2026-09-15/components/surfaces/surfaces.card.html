@@ -1,0 +1,29 @@
+<!-- @dsCard group="Components" viewport="700x340" name="Surfaces" subtitle="Cards, pull quote, dialog" -->
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css">
+<style>body{background:var(--surface-card);padding:20px 24px}#root{display:block}</style></head><body><div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel">
+const { Card, Pullquote, Dialog, Button, Eyebrow } = window.AnthonyBirDesignSystem_d6672c;
+function Demo(){const [open,setOpen]=React.useState(false);return (
+<div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:16,alignItems:'start'}}>
+  <Card interactive padding="20px"><Eyebrow>2026</Eyebrow><h3 style={{fontSize:'20px',marginTop:10}}>Operating rhythm</h3>
+    <p style={{fontSize:'14px',color:'var(--text-secondary)',marginTop:8}}>Hairline edge, soft extrusion, deeper on hover.</p></Card>
+  <Card tone="ink" padding="20px"><Eyebrow tone="inverse">Ink</Eyebrow><h3 style={{fontSize:'20px',marginTop:10,color:'var(--accent-on-ink)'}}>Inverse card</h3>
+    <p style={{fontSize:'14px',marginTop:8,color:'var(--ink-100)'}}>For section breaks and quotes.</p></Card>
+  <Card tone="sunken" padding="20px"><Eyebrow>Sunken</Eyebrow><p style={{fontSize:'14px',color:'var(--text-secondary)',marginTop:10}}>Debossed, no border.</p>
+    <div style={{marginTop:14}}><Button size="sm" variant="secondary" onClick={()=>setOpen(true)}>Open dialog</Button></div></Card>
+  <div style={{gridColumn:'1 / -1',paddingTop:8}}>
+    <Pullquote size="sm" attribution="Operating note, 2026">Systems outlive enthusiasm.</Pullquote>
+  </div>
+  <Dialog open={open} eyebrow="Contact" title="Send a note" onClose={()=>setOpen(false)}
+    footer={<><Button variant="ghost" size="sm" onClick={()=>setOpen(false)}>Cancel</Button><Button size="sm">Send</Button></>}>
+    Short forms live in dialogs; anything longer becomes a page.
+  </Dialog>
+</div>)}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+</script></body></html>

@@ -23,6 +23,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Imported design-system reference kits: not site source.
+    "design-system/**",
+    "design-reference/**",
   ]),
 ]);
 
