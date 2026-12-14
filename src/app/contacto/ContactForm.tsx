@@ -119,9 +119,6 @@ export default function ContactForm() {
     return (
       <div className="contact-form" role="status" ref={successRef} tabIndex={-1}>
         <p className="display text-[1.777rem]">Gracias por escribir.</p>
-        <p className="mt-4 font-sans text-base text-gray-600">
-          Te respondemos dentro de 48 horas hábiles.
-        </p>
       </div>
     );
   }
@@ -268,13 +265,10 @@ export default function ContactForm() {
         </p>
       )}
 
-      <div className="mt-8 flex flex-wrap items-center gap-6">
+      <div className="mt-8">
         <button type="submit" className="btn-primary" disabled={submitting}>
           {submitting ? 'Enviando…' : 'Enviar mensaje'}
         </button>
-        <p className="font-sans text-xs uppercase tracking-[0.1em] text-gray-600">
-          Respuesta en hasta 48 horas hábiles
-        </p>
       </div>
       </fieldset>
     </form>
