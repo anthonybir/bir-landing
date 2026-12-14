@@ -1,55 +1,55 @@
 @import "tailwindcss";
+@source not "../../design-reference";
 
 :root {
-  /* Anthony Bir identity: paper white and ink navy. */
-  --gray-50: #fafbfc;
-  --gray-100: #f2f4f6;
-  --gray-200: #e0e5e9;
-  --gray-300: #c2cbd2;
-  --gray-400: #8997a3;
-  --gray-500: #657583;
-  --gray-600: #52616e;
-  --gray-700: #394b5b;
-  --gray-800: #263746;
-  --gray-900: #1b2936;
-  --gray-950: #111c26;
+  /* Anthony Bir identity: ink on paper, sampled from the identity sheet.
+     Light steps are paper grounds; darker steps are the ink ramp.
+     Contrast pairs are enforced by tests/design-tokens.test.mjs. */
+  --gray-50: #efefec;  /* paper-200: footer ground */
+  --gray-100: #e4e4e0; /* paper-300: image grounds, hover fills */
+  --gray-200: #d6dad9; /* ink-100: hairlines */
+  --gray-300: #b1b5b6; /* ink-200: rules */
+  --gray-400: #7c8a97; /* ink-400: non-text details */
+  --gray-500: var(--gray-400); /* control edges and link rules */
+  --gray-600: #5a6b7b; /* ink-500: secondary and small text */
+  --gray-700: #3e4e5f; /* ink-600 */
+  --gray-800: #2c3b4b; /* ink-700 */
+  --gray-900: #1e2b39; /* ink-800: primary ink */
+  --gray-950: #131c25; /* ink-900 */
 
-  --atmosphere-top: #ffffff;
-  --atmosphere-bottom: #fafbfc;
+  --atmosphere-top: #fdfdfc;
+  --atmosphere-bottom: #f7f7f5;
 
   /* Semantic aliases for the gray scale. */
-  --background: #ffffff;
+  --background: #f7f7f5; /* paper-100 */
   --foreground: var(--gray-900);
-  --surface: hsl(0 0% 100%);
+  --surface: #ffffff;    /* paper-000: raised panels and fields */
 
   /* Monochrome controls. Legacy aliases keep existing routes consistent. */
-  --accent: #1b2936;
-  --accent-hover: #394b5b;
-  --accent-active: #111c26;
-  --accent-light: #f2f4f6;
-  --accent-lighter: #fafbfc;
-  --accent-dark: #1b2936;
-  --accent-darker: #111c26;
-  --accent-foreground: #ffffff;
+  --accent: var(--gray-900);
+  --accent-hover: var(--gray-700);
+  --accent-active: var(--gray-950);
+  --accent-light: var(--gray-100);
+  --accent-lighter: var(--gray-50);
+  --accent-dark: var(--gray-900);
+  --accent-darker: var(--gray-950);
+  --accent-foreground: #fdfdfc;
   --brand-teal: var(--accent);
-  --brand-cream: #ffffff;
-  --brand-cream-muted: #c2cbd2;
-  --signal: #ffffff;
-  --signal-light: #ffffff;
+  --brand-cream: #fdfdfc;
+  --brand-cream-muted: var(--gray-300);
+  --signal: #fdfdfc;
+  --signal-light: #fdfdfc;
 
-  /* Status */
-  --error: hsl(0 60% 42%);
+  /* Status. Desaturated so they read as ink first. Success, warning and
+     info have no consumer yet; warning is darkened from the kit's brass
+     (#a9762f, 3.7:1) to pass 4.5:1 on paper. */
+  --error: #8c3a34;   /* clay */
+  --success: #3f6b57; /* moss */
+  --warning: #855c26; /* brass, darkened */
+  --info: #33566e;    /* slate */
 
   /* Focus indicator: 3:1+ non-text contrast, accent-colored. */
-  --focus-glow: 0 0 0 2px var(--accent), 0 0 0 4px #ffffff;
-
-  /* Brand fixed colors */
-
-  /* Ma spatial tokens */
-  --ma-iki: 0.5rem;
-  --ma-yohaku: 3rem;
-  --ma-kukan: 4rem;
-  --ma-mu: 6rem;
+  --focus-glow: 0 0 0 2px var(--accent), 0 0 0 4px var(--background);
 
   /* Border radius scale */
   --radius-sm: 0.25rem;
@@ -60,14 +60,13 @@
   --radius-full: 9999px;
 
   /* Subtle ink shadows for shared overlays and controls. */
-  --shadow-xs: 0 1px 2px hsl(209 33% 16% / 0.04);
-  --shadow-sm: 0 2px 4px hsl(209 33% 16% / 0.06);
-  --shadow-md: 0 4px 8px hsl(209 33% 16% / 0.08);
-  --shadow-lg: 0 8px 16px hsl(209 33% 16% / 0.10);
-  --shadow-xl: 0 16px 32px hsl(209 33% 16% / 0.12);
-  --shadow-lift: 0 4px 12px hsl(209 33% 16% / 0.08);
-  --shadow-accent: 0 4px 12px rgb(27 41 54 / 0.15);
-  --scrim-hikari: rgb(255 255 255 / 0.60);
+  --shadow-xs: 0 1px 2px rgb(19 28 37 / 0.04);
+  --shadow-sm: 0 2px 4px rgb(19 28 37 / 0.06);
+  --shadow-md: 0 4px 8px rgb(19 28 37 / 0.08);
+  --shadow-lg: 0 8px 16px rgb(19 28 37 / 0.10);
+  --shadow-xl: 0 16px 32px rgb(19 28 37 / 0.12);
+  --shadow-lift: 0 4px 12px rgb(19 28 37 / 0.08);
+  --shadow-accent: 0 4px 12px rgb(30 43 57 / 0.15);
 
   /* Motion tokens: the kit's timings and curves. Fades and short rises only. */
   --ease-standard: cubic-bezier(0.2, 0.6, 0.2, 1);
@@ -146,7 +145,7 @@ html {
   font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 500;
-  border-radius: var(--radius-md);
+  border-radius: 0;
 }
 .skip-link:focus {
   transform: translateY(1rem);
@@ -158,7 +157,7 @@ body {
 }
 
 ::selection {
-  background: #e0e5e9;
+  background: var(--gray-200);
   color: var(--foreground);
 }
 
@@ -228,17 +227,17 @@ body {
 
 .btn-secondary {
   background: transparent;
-  border: 1px solid var(--gray-300);
+  border: 1px solid var(--gray-500);
   color: var(--gray-900);
 }
-.btn-secondary:hover { background: var(--gray-100); }
+.btn-secondary:hover { background: var(--gray-100); border-color: var(--gray-600); }
 
 /* Quiet inline link: text weight, not block weight (Color Ma). */
 .link-quiet {
   color: var(--gray-900);
   font-weight: 500;
   text-decoration: none;
-  border-bottom: 1px solid var(--gray-300);
+  border-bottom: 1px solid var(--gray-500);
   padding-bottom: 1px;
   transition: var(--transition-colors);
 }
@@ -278,13 +277,13 @@ body {
   padding: 0 0.75rem;
   background: var(--surface);
   border: 1px solid var(--gray-500);
-  border-radius: var(--radius-md);
+  border-radius: 0;
   font-family: var(--font-sans);
   font-size: 1rem;
   color: var(--gray-900);
   transition: var(--transition-colors);
 }
-.field-input::placeholder { color: var(--gray-400); }
+.field-input::placeholder { color: var(--gray-600); }
 .field-input:focus-visible {
   outline: none;
   border-color: var(--accent);
@@ -337,7 +336,7 @@ textarea.field-input {
 .article h3 + * { margin-top: 0.5rem; }
 
 .article ol { list-style: decimal; padding-left: 1.5rem; }
-.article ol li::marker { color: var(--gray-400); }
+.article ol li::marker { color: var(--gray-600); }
 .article ul { list-style: none; padding-left: 0; }
 .article ul li { position: relative; padding-left: 1.5rem; }
 .article ul li::before {
@@ -347,7 +346,7 @@ textarea.field-input {
   top: 0.75em;
   width: 0.75rem;
   height: 1px;
-  background: var(--gray-300);
+  background: var(--gray-500);
 }
 .article li + li { margin-top: 0.5rem; }
 
@@ -372,7 +371,7 @@ textarea.field-input {
 @keyframes icon-turn { from { opacity: 0; transform: rotate(-45deg); } }
 
 /* Current-page mark under the desktop nav; it travels between links on navigation. */
-.nav-current-mark { position: absolute; left: 0; right: 0; bottom: -0.375rem; height: 1px; background: var(--gray-300); }
+.nav-current-mark { position: absolute; left: 0; right: 0; bottom: -0.375rem; height: 2px; background: currentColor; }
 
 /* Signature: the home monogram is set stroke by stroke on arrival. */
 .profile-monogram path { animation: mark-set var(--duration-reveal) var(--ease-out) both; }
@@ -415,6 +414,7 @@ textarea.field-input {
   background: var(--brand-teal);
   color: var(--brand-cream);
 }
+.teal-band :focus-visible { outline-color: var(--brand-cream); }
 .teal-band .display { color: var(--brand-cream); }
 .teal-band .label-caps { color: var(--brand-cream-muted); }
 .teal-band .link-quiet {
@@ -435,7 +435,7 @@ textarea.field-input {
 .profile-hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
 .profile-hero .display-hero { font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1.02; }
 .profile-intro { max-width: 34rem; font: 1rem/1.8 var(--font-sans); color: var(--gray-600); }
-.profile-work-link { display: inline-flex; align-items: center; gap: 2.25rem; min-height: 2.75rem; font: 500 1rem/1.5 var(--font-sans); border-bottom: 1px solid var(--gray-300); }
+.profile-work-link { display: inline-flex; align-items: center; gap: 2.25rem; min-height: 2.75rem; font: 500 1rem/1.5 var(--font-sans); border-bottom: 1px solid var(--gray-500); }
 .profile-work-link { transition: var(--transition-colors); }
 .profile-work-link:hover { border-color: var(--gray-900); }
 .profile-work-link span { display: inline-block; transition: transform var(--duration-base) var(--ease-standard); }
@@ -487,8 +487,7 @@ textarea.field-input {
 /* Shared agency surface: one visual system across every route. */
 
 .site-footer { background: var(--gray-50); color: var(--gray-900); }
-.site-footer .label-caps, .site-footer .text-brand-cream-muted { color: var(--gray-600); }
-.site-footer a { color: var(--gray-900); text-decoration: underline transparent; text-underline-offset: 4px; transition: var(--transition-colors); }
+.site-footer a { text-decoration: underline transparent; text-underline-offset: 4px; transition: var(--transition-colors); }
 .site-footer a:hover { text-decoration-color: currentColor; }
 .footer-inner { padding-block: 4rem 2rem; }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.8fr); gap: 4rem; }

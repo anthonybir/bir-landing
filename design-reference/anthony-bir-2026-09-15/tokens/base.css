@@ -1,0 +1,10 @@
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--surface-page);color:var(--text-primary);font:var(--type-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{margin:0;font-family:var(--font-display);font-weight:var(--weight-light);letter-spacing:var(--track-display);line-height:var(--leading-display)}
+p{margin:0;text-wrap:pretty}
+a{color:var(--text-link);text-decoration:none;border-bottom:1px solid var(--border-rule);transition:var(--transition-ui)}
+a:hover{color:var(--text-link-hover);border-bottom-color:var(--border-strong)}
+::selection{background:var(--ink-800);color:var(--paper-050)}
+.ab-eyebrow{font:var(--type-eyebrow);letter-spacing:var(--track-eyebrow);text-transform:uppercase;color:var(--text-muted)}
+.ab-signature{font-family:var(--font-sans);font-weight:var(--weight-light);letter-spacing:var(--track-signature);text-transform:uppercase}
+.ab-rule{height:1px;background:var(--border-rule);border:0;width:72px;margin:0}

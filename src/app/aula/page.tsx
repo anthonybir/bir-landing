@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { PageIntro, ContactClose } from '../PageLayout';
-import ProductFigure from '../ProductFigure';
+import ProductGallery from '../ProductGallery';
 import { pageMetadata } from '../page-metadata';
 
 export const metadata = pageMetadata('Aula: gestión académica e IA para formación', 'Gestión académica y preparación de materiales con fuentes institucionales, IA gobernada y revisión docente.', '/aula', 'ABN');
@@ -13,7 +13,7 @@ export default function AulaPage() {
         <Link href="/contacto" className="btn-primary mt-8">Consultar sobre Aula</Link>
       </PageIntro>
       <section className="page-container page-section" aria-label="Aula en uso">
-        <ProductFigure src="/screenshots/aula-planificacion-docente.png" alt="Planificación docente en Aula: fuentes, preparación de la clase y aprobación" width={2880} height={1624} priority />
+        <ProductGallery system="aula" priority />
       </section>
       <section className="page-container" aria-label="Cómo se organiza el trabajo">
         <div className="editorial-grid">

@@ -20,13 +20,20 @@ ABN is an affiliation with its existing service pages; it is not the home identi
 ## Design system
 
 The founder-approved Anthony Bir identity supersedes the previous cream/teal
-visual theme. ABSD still provides spacing, accessibility and verification guidance.
+visual theme. The local tokens and shared components define spacing and presentation;
+verify accessibility and affected behavior against this site's requirements.
 The supplied September 8 brand board defines the visual direction; it is not used
 as a flattened page image.
+The source-readable September 2026 kit is preserved under `design-reference/` for
+future site work. The current site tokens, components, and the choices below remain
+the approved implementation; see `design-reference/README.md` for how to use it.
 
-- **Palette:** white `#ffffff`, ink navy `#1b2936`, secondary text `#52616e` and
-  pale gray `#fafbfc`. Shared tokens live in `src/app/globals.css`. Legacy teal/cream
-  class aliases resolve to the new palette so existing service routes stay coherent.
+- **Palette:** paper `#f7f7f5` page, white `#ffffff` raised panels, ink `#1e2b39`,
+  secondary text `#5a6b7b` and a paper `#efefec` footer. Values are sampled from the
+  identity sheet (September 15 design-system kit). Status colors are desaturated:
+  clay error, moss success, darkened brass warning, slate info. Shared tokens live in
+  `src/app/globals.css`; `tests/design-tokens.test.mjs` enforces text contrast.
+  Legacy teal/cream class aliases resolve to the palette so service routes stay coherent.
 - **Identity:** `BrandMark.tsx` owns the scalable AB vector redraw. The browser
   signet repeats its geometry with slightly heavier strokes for small sizes.
   Use a spaced Satoshi wordmark; keep descriptors out of the navigation.

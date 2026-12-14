@@ -7,11 +7,11 @@ export const contentType = 'image/png';
 
 export default function OpengraphImage() {
   return new ImageResponse(
-    <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', background: '#ffffff', color: '#1b2936', fontFamily: 'sans-serif', padding: 60 }}>
+    <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', background: '#f7f7f5', color: '#1e2b39', fontFamily: 'sans-serif', padding: 60 }}>
       <BrandMark width={250} height={194} />
       <div style={{ fontSize: 48, letterSpacing: '0.22em', marginTop: 40 }}>ANTHONY BIR</div>
       <div style={{ fontSize: 18, letterSpacing: '0.2em', marginTop: 24 }}>DIRECCIÓN · TESORERÍA · SISTEMAS</div>
-      <div style={{ fontSize: 16, color: '#52616e', marginTop: 52 }}>Lambaré, Paraguay · bir.com.py</div>
+      <div style={{ fontSize: 16, color: '#5a6b7b', marginTop: 52 }}>Lambaré, Paraguay · bir.com.py</div>
     </div>,
     size,
   );

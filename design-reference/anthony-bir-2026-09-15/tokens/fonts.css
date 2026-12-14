@@ -1,0 +1,5 @@
+/* Anthony Bir — webfonts.
+   SUBSTITUTION: no font files were supplied with the identity sheet. The wordmark
+   is a high-contrast classical serif and the sub-lines are a light, widely tracked
+   geometric sans. Nearest Google Fonts matches are used below. See readme.md. */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&family=JetBrains+Mono:wght@300;400&display=swap");

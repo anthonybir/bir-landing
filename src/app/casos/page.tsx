@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { PageIntro, ContactClose } from '../PageLayout';
-import ProductFigure from '../ProductFigure';
+import ProductGallery from '../ProductGallery';
 import { pageMetadata } from '../page-metadata';
 
 export const metadata = pageMetadata('Casos de sistemas de gestión e IA en Paraguay', 'AENA, IPU Paraguay e IBA: problemas de gestión, cambios concretos y sistemas construidos para cada operación.', '/casos', 'ABN');
@@ -15,12 +15,7 @@ const cases = [
     ahora:
       'Planificación anual y semanal de inicial a bachillerato, libreta digital, portal de padres y coordinación académica con apoyo de IA y referencias del MEC. Unos 300 alumnos. En producción desde 2024.',
     kpi: { num: '70% → 2,9%', label: 'Morosidad en tres años de dirección directa' },
-    img: {
-      src: '/screenshots/aena-centro-coordinacion.png',
-      alt: 'Centro de Coordinación de AENA Admin: ciclo anual de promoción, alerta temprana y coordinación académica',
-      width: 2880,
-      height: 1556,
-    },
+    system: 'aena',
   },
   {
     id: 'ipu-paraguay',
@@ -31,12 +26,7 @@ const cases = [
     ahora:
       'Contabilidad institucional por partida doble, auditable, con informes por sede y cierre mensual de un día. Unas 30 iglesias. En producción desde 2024.',
     kpi: { num: '1 día', label: 'Cierre mensual consolidado' },
-    img: {
-      src: '/screenshots/ipupy-dashboard.png',
-      alt: 'Control operativo de la red en la tesorería de IPU Paraguay: informes pendientes, resultados del período y cierre de mes',
-      width: 2880,
-      height: 1624,
-    },
+    system: 'ipu',
   },
   {
     id: 'iba',
@@ -47,12 +37,7 @@ const cases = [
     ahora:
       'Marco curricular y editorial bajo un solo estándar. Aula organiza cursos, fuentes y preparación de materiales. Los docentes revisan el trabajo antes de su aprobación.',
     kpi: { num: '1 estándar', label: 'Marco curricular y editorial único' },
-    img: {
-      src: '/screenshots/aula-planificacion-docente.png',
-      alt: 'Planificación docente en Aula: mesa del docente bíblico con fuentes, ritmo de clase y aprobación',
-      width: 2880,
-      height: 1624,
-    },
+    system: 'aula',
   },
 ] as const;
 
@@ -76,7 +61,7 @@ export default function CasosPage() {
                 <div><dt className="label-caps">Qué cambió</dt><dd>{item.ahora}</dd></div>
               </dl>
             </div>
-            <ProductFigure {...item.img} priority={index === 0} />
+            <ProductGallery system={item.system} priority={index === 0} />
           </article>
         ))}
       </section>

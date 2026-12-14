@@ -1,0 +1,8 @@
+:root{
+  --duration-instant:80ms; /* @kind other */--duration-fast:140ms; /* @kind other */--duration-base:220ms; /* @kind other */--duration-slow:420ms; /* @kind other */--duration-reveal:700ms; /* @kind other */
+  --ease-standard:cubic-bezier(.2,.6,.2,1); /* @kind other */
+  --ease-out:cubic-bezier(0,.6,.2,1); /* @kind other */
+  --ease-in:cubic-bezier(.5,0,1,.5); /* @kind other */
+  --transition-ui:all var(--duration-fast) var(--ease-standard);
+  --transition-reveal:opacity var(--duration-reveal) var(--ease-out),transform var(--duration-reveal) var(--ease-out);
+}
