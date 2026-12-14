@@ -11,7 +11,7 @@ export function PageIntro({ label, title, children }: { label: string; title: st
   );
 }
 
-export function ContactClose({ title = 'Cuéntame qué necesitas resolver.', children }: { title?: string; children: ReactNode }) {
+export function ContactClose({ title = 'Hablemos de tu organización.', children }: { title?: string; children: ReactNode }) {
   return (
     <section className="page-container contact-close">
       <div>

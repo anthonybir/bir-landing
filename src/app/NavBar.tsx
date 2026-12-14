@@ -4,20 +4,7 @@ import { useEffect, useRef, useState, ViewTransition } from 'react';
 import Link from 'next/link';
 import BrandMark from './BrandMark';
 import { usePathname } from 'next/navigation';
-
-const LINKS_ES = [
-  { href: '/historia', label: 'Historia' },
-  { href: '/servicios', label: 'ABN' },
-  { href: '/blog', label: 'Blog' },
-] as const;
-
-const LINKS_EN = [{ href: '/', label: 'Español' }] as const;
-
-/** Hash links point into the home; they never mark a route as current. */
-function isCurrent(pathname: string, href: string): boolean {
-  if (href.includes('#')) return false;
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
+import { LINKS_EN, LINKS_ES, navCurrent } from './navigation';
 
 export default function NavBar() {
   const [openPath, setOpenPath] = useState<string | null>(null);
@@ -52,25 +39,26 @@ export default function NavBar() {
 
         {/* Desktop */}
         <div className="hidden items-center gap-6 lg:flex lg:gap-8">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              aria-current={isCurrent(pathname, l.href) ? 'page' : undefined}
-              className={`relative font-sans text-base transition-colors ${
-                isCurrent(pathname, l.href)
-                  ? 'font-medium text-gray-900'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
-            >
-              {l.label}
-              {isCurrent(pathname, l.href) && (
-                <ViewTransition name="nav-current">
-                  <span className="nav-current-mark" aria-hidden="true" />
-                </ViewTransition>
-              )}
-            </Link>
-          ))}
+          {links.map((l) => {
+            const current = navCurrent(pathname, l);
+            return (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={current}
+                className={`relative font-sans text-base transition-colors ${
+                  current ? 'font-medium text-gray-900' : 'text-gray-600 hover:text-gray-900'
+                }`}
+              >
+                {l.label}
+                {current && (
+                  <ViewTransition name="nav-current">
+                    <span className="nav-current-mark" aria-hidden="true" />
+                  </ViewTransition>
+                )}
+              </Link>
+            );
+          })}
           <Link href={ctaHref} aria-current={pathname === ctaHref ? 'page' : undefined} className="btn-secondary !h-10 !px-4">
             {ctaLabel}
           </Link>
@@ -98,13 +86,13 @@ export default function NavBar() {
 
       {/* Mobile menu */}
       {open && (
-        <div id="mobile-menu" className="mobile-menu max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-gray-200 px-4 pb-6 pt-2 lg:hidden">
+        <div id="mobile-menu" className="mobile-menu max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-gray-200 px-5 pb-6 pt-2 min-[600px]:px-8 lg:hidden">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              aria-current={isCurrent(pathname, l.href) ? 'page' : undefined}
-              className="block py-3 font-sans text-base text-gray-900"
+              aria-current={navCurrent(pathname, l)}
+              className={`block py-3 font-sans text-base text-gray-900 ${navCurrent(pathname, l) ? 'font-medium' : ''}`}
               onClick={() => setOpenPath(null)}
             >
               {l.label}
