@@ -1,0 +1,113 @@
+.gallery {
+  max-width: 64rem;
+  margin-inline: auto;
+  font-family: var(--font-sans);
+}
+
+.gallery figcaption span {
+  flex: 1 1 32rem;
+  font-size: 0.875rem;
+}
+
+.views, .tools {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 3vw, 2rem);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.views {
+  border-bottom: 1px solid var(--gray-200);
+  margin-bottom: 1rem;
+}
+
+.gallery button, .tools a {
+  cursor: pointer;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+}
+
+.views button {
+  border-bottom: 2px solid transparent;
+  color: var(--gray-600);
+}
+
+.views button[aria-pressed="true"] {
+  color: var(--foreground);
+  border-color: currentColor;
+}
+
+.gallery button:hover, .tools a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.viewer {
+  margin: auto;
+  width: min(96vw, 100rem);
+  max-width: none;
+  max-height: 96dvh;
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.viewer::backdrop {
+  background: color-mix(in srgb, var(--gray-950) 75%, transparent);
+}
+
+:global(body):has(.viewer[open]) {
+  overflow: hidden;
+}
+
+.tools {
+  padding: 0.25rem 1rem;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.tools button:last-child {
+  margin-left: auto;
+}
+
+.canvas {
+  overflow: auto;
+  max-height: calc(96dvh - 3.5rem);
+  overscroll-behavior: contain;
+}
+
+.fit {
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.fit[data-mobile="true"] {
+  max-width: 30rem;
+}
+
+.zoomed[data-mobile="true"] {
+  width: min(200%, 55rem);
+  margin-inline: auto;
+}
+
+.zoomed {
+  width: max(160%, 72rem);
+  max-width: none;
+  height: auto;
+}
+
+@media (max-width: 599px) {
+  .gallery {
+    max-width: 24rem;
+  }
+
+  .tools {
+    padding-inline: 0.5rem;
+    gap: 0.625rem;
+  }
+
+  .views, .tools {
+    font-size: 0.875rem;
+  }
+}
