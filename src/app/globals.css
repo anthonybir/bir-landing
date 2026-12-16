@@ -536,7 +536,7 @@ textarea.field-input {
 .editorial-item p { line-height: 1.75; }
 .method-row { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: 4rem; padding-bottom: 4rem; }
 .method-row:last-child { padding-bottom: 0; }
-.method-row h2 { font: 400 clamp(2rem, 3vw, 2.75rem)/1.1 var(--font-display); margin-block: 1rem; }
+.method-row :is(h2, h3) { font: 400 clamp(2rem, 3vw, 2.75rem)/1.1 var(--font-display); margin-block: 1rem; }
 .journal-list { display: grid; gap: 4rem; }
 .journal-entry { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 3rem; align-items: center; color: inherit; }
 /* One frame for every lead image: fill it from the top instead of letterboxing tall screenshots. */

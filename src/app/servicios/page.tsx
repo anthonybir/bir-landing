@@ -9,50 +9,35 @@ export const metadata = pageMetadata('Sistemas de gestión e IA en Paraguay', 'E
 const modes = [
   {
     num: '01',
-    title: 'Entender el problema',
-    when: 'Cuando el problema todavía no está bien definido',
+    title: 'Diagnóstico',
     plazo: '2 a 4 semanas',
-    desc: 'Revisamos cómo trabaja la organización, dónde se frenan las decisiones y qué riesgos necesitan atención. El resultado es una lista de prioridades para empezar.',
-    bullets: [
-      'Revisión de procesos, información y responsabilidades',
-      'Riesgos ordenados por urgencia',
-      'Primer plan de trabajo, con responsables',
-    ],
+    intro: 'Nos sentamos con tu equipo para entender cómo trabaja, qué dificultades tiene y qué necesita resolver primero.',
+    desc: 'Al terminar, tendrás un diagnóstico con los riesgos identificados y un plan de trabajo con prioridades y responsables.',
   },
   {
     num: '02',
-    title: 'Implementación por etapas',
-    when: 'Cuando ya hay una prioridad clara',
+    title: 'Desarrollo e implementación',
     plazo: '3 a 6 meses',
-    desc: 'Tomamos un problema concreto y acordamos qué debe cambiar. Implementamos por etapas para que la organización siga trabajando. Definimos los datos, los permisos y los pasos de revisión. El equipo aprende a usar el sistema mientras se incorpora a la operación.',
-    bullets: [
-      'Un problema y un alcance definidos',
-      'Sistema, reglas y capacitación para el mismo equipo',
-      'Trabajo por etapas, con un responsable definido',
-    ],
+    intro: 'Empezamos por una necesidad concreta, como gestionar los cobros de un colegio o consolidar los informes de varias sedes.',
+    desc: 'Desarrollamos el sistema por etapas, definimos los permisos y capacitamos al equipo. A medida que lo utilizan, vamos ajustando lo que haga falta.',
   },
   {
     num: '03',
     title: 'Acompañamiento a la dirección',
-    when: 'Cuando varias áreas necesitan avanzar juntas',
     plazo: 'Continuo',
-    desc: 'Acompañamos a la dirección para revisar resultados, ajustar procesos y sostener el uso del sistema. Sumamos criterio financiero, legal o pedagógico cuando la operación lo requiere.',
-    bullets: [
-      'Coordinación entre las áreas',
-      'Ajustes según lo que ocurre en la operación',
-      'Responsabilidades claras dentro del equipo',
-    ],
+    intro: 'A veces, para resolver un problema hay que revisar una política de cobros o cambiar la forma de aprobar un gasto.',
+    desc: 'Trabajamos con la dirección en esas decisiones, con apoyo financiero, legal o pedagógico según la necesidad.',
   },
 ] as const;
 
 const sectors = [
   {
     title: 'Educación',
-    desc: 'Colegios y centros de formación: planificación, libreta digital, comunicación con familias y gestión de cobros.',
+    desc: 'Planificación docente, libreta digital, comunicación con las familias y gestión de cobros.',
   },
   {
     title: 'Organizaciones eclesiásticas',
-    desc: 'Tesorería por partida doble, informes por sede y cierres mensuales auditables para redes de iglesias.',
+    desc: 'Contabilidad por partida doble, informes por sede y cierres mensuales para una red de unas 30 iglesias.',
   },
 ] as const;
 
@@ -69,21 +54,21 @@ export default function ServiciosPage() {
         provider: ABN_ORGANIZATION,
         areaServed: { '@type': 'Country', name: 'Paraguay' },
       }} />
-      <PageIntro label="ABN · Servicios" title="Sistemas de gestión e IA para tu organización.">
-        <p>En ABN construimos sistemas de gestión para organizaciones en Paraguay. Conectamos procesos y datos para que tu equipo pueda consultar información, decidir y dar seguimiento.</p>
-        <p>Revisamos cómo trabaja tu organización, acordamos una prioridad y construimos por etapas. Incorporamos <Link href="/ia-gobernada" className="link-quiet">inteligencia artificial con fuentes y revisión humana</Link> cuando ayuda a resolver una tarea concreta.</p>
+      <PageIntro label="ABN · Servicios" title="Sistemas de gestión para organizaciones en Paraguay.">
+        <p>Dirijo un colegio y llevo la tesorería de una red de iglesias. Muchos de los sistemas que construyo nacieron de problemas que necesitaba resolver en mi propio trabajo.</p>
+        <p>En ABN ayudamos a otras organizaciones a ordenar su información y desarrollar sistemas propios para el trabajo diario.</p>
       </PageIntro>
-      <section className="page-container page-section" aria-label="Tres modos de trabajo">
+      <section className="page-container page-section" aria-labelledby="methods-title">
+        <h2 id="methods-title" className="label-caps mb-8">Cómo trabajamos</h2>
         {modes.map(mode => (
           <article key={mode.num} className="method-row">
             <div>
               <p className="label-caps">{mode.num} · {mode.plazo}</p>
-              <h2>{mode.title}</h2>
-              <p className="body-copy">{mode.when}</p>
+              <h3>{mode.title}</h3>
             </div>
             <div>
-              <p className="body-copy">{mode.desc}</p>
-              <ul className="mt-6 space-y-3 font-sans text-base list-disc pl-5">{mode.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>
+              <p className="body-copy">{mode.intro}</p>
+              <p className="body-copy mt-4">{mode.desc}</p>
             </div>
           </article>
         ))}
@@ -91,23 +76,22 @@ export default function ServiciosPage() {
       </section>
       <section className="teal-band" aria-labelledby="working-agreement">
         <div className="page-container py-16 md:py-20 grid gap-8 md:grid-cols-2">
-          <h2 className="display section-title" id="working-agreement">Qué necesitamos para trabajar juntos.</h2>
-          <ul className="font-sans text-base leading-relaxed space-y-5 text-brand-cream">
-            <li>Una persona de dirección que pueda decidir y validar prioridades.</li>
-            <li>Acceso acordado a los procesos y a la información que debemos ordenar.</li>
-            <li>Un equipo dispuesto a revisar cómo trabaja y a incorporar el sistema.</li>
-          </ul>
+          <h2 className="display section-title" id="working-agreement">Qué necesitamos de tu parte</h2>
+          <p className="font-sans text-base leading-relaxed text-brand-cream">
+            Que la dirección participe, que podamos revisar la información necesaria y que el equipo esté dispuesto a cambiar algunas formas de trabajar.
+          </p>
         </div>
       </section>
-      <section className="page-container pt-16 md:pt-20" aria-label="Dónde hemos trabajado">
-        <p className="label-caps mb-8">Dónde hemos trabajado</p>
+      <section className="page-container pt-16 md:pt-20" aria-label="Nuestra experiencia">
+        <p className="label-caps mb-8">Nuestra experiencia</p>
         <div className="editorial-grid">{sectors.map(sector => <article key={sector.title}><h2 className="font-sans text-base font-semibold">{sector.title}</h2><p className="body-copy mt-3">{sector.desc}</p></article>)}</div>
         <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4 font-sans text-base">
-          <Link href="/casos" className="link-quiet">Ver los casos de gestión e IA</Link>
-          <Link href="/nosotros" className="link-quiet">Conocer al equipo de ABN</Link>
+          <Link href="/casos" className="link-quiet">Ver nuestros casos ↗</Link>
+          <Link href="/nosotros" className="link-quiet">Conocer al equipo de ABN ↗</Link>
+          <Link href="/ia-gobernada" className="link-quiet">Cómo usamos la inteligencia artificial ↗</Link>
         </div>
       </section>
-      <ContactClose>Cuéntame qué está costando más en el trabajo diario. Con esa primera conversación podemos ver si ABN puede ayudar y por dónde empezar.</ContactClose>
+      <ContactClose title="Cuéntame qué necesitas resolver.">Aunque todavía no tengas claro qué sistema necesitas, podemos empezar por ahí.</ContactClose>
     </>
   );
 }
