@@ -52,7 +52,7 @@ export default function WebMCPTools() {
             location: 'Lambaré, Paraguay',
             contact: {
               email: 'anthony@bir.com.py',
-              contactPage: '/#contacto',
+              contactPage: PUBLIC_PAGES.contacto,
             },
             pages: PUBLIC_PAGES,
           }),

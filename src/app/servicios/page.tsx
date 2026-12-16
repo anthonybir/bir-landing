@@ -86,9 +86,9 @@ export default function ServiciosPage() {
         <p className="label-caps mb-8">Nuestra experiencia</p>
         <div className="editorial-grid">{sectors.map(sector => <article key={sector.title}><h2 className="font-sans text-base font-semibold">{sector.title}</h2><p className="body-copy mt-3">{sector.desc}</p></article>)}</div>
         <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4 font-sans text-base">
-          <Link href="/casos" className="link-quiet">Ver nuestros casos ↗</Link>
-          <Link href="/nosotros" className="link-quiet">Conocer al equipo de ABN ↗</Link>
-          <Link href="/ia-gobernada" className="link-quiet">Cómo usamos la inteligencia artificial ↗</Link>
+          <Link href="/casos" className="link-quiet">Ver nuestros casos</Link>
+          <Link href="/nosotros" className="link-quiet">Conocer al equipo de ABN</Link>
+          <Link href="/ia-gobernada" className="link-quiet">Cómo usamos la inteligencia artificial</Link>
         </div>
       </section>
       <ContactClose title="Cuéntame qué necesitas resolver.">Aunque todavía no tengas claro qué sistema necesitas, podemos empezar por ahí.</ContactClose>
