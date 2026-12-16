@@ -89,7 +89,7 @@ function Navigation({ pathname }: { pathname: string }) {
               </ViewTransition>
             );
             return link.section ? (
-              <div key={link.href} className="relative" onBlur={event => {
+              <div key={link.href} className="abn-menu" onBlur={event => {
                 if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setExpanded(false);
               }}>
                 <button type="button" ref={abnButton} className="nav-item" aria-expanded={expanded}

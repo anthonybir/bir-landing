@@ -9,7 +9,7 @@ export default function AulaPage() {
   return (
     <>
       <PageIntro label="Aula · Formación" title="Cómo preparamos las clases en Aula">
-        <p>En el Instituto Bíblico Apostólico formamos a personas que se preparan para el ministerio.</p>
+        <p>En el Instituto Bíblico Apostólico preparamos a los alumnos para el ministerio.</p>
         <p>En Aula, cada docente tiene a mano el programa de su curso y los documentos que necesita para preparar sus clases. Con esas fuentes, la IA puede ayudarle a redactar un primer borrador.</p>
         <Link href="/contacto" className="btn-primary mt-8">Consultar sobre Aula</Link>
       </PageIntro>

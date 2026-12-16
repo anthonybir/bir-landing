@@ -25,9 +25,8 @@ export default function HomePage() {
         inLanguage: ['es', 'en'],
       }} />
       <section className="page-container profile-hero" aria-labelledby="home-title">
-        <div className="profile-identity" aria-label="Anthony Bir">
+        <div className="profile-identity">
           <BrandMark className="profile-monogram" width={280} height={217} />
-          <p className="identity-name">Anthony Bir</p>
           <p className="identity-descriptor">Dirección · Tesorería · Sistemas</p>
         </div>
         <div className="profile-hero-copy">
