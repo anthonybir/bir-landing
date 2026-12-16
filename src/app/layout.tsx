@@ -3,6 +3,7 @@ import { ViewTransition } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { Instrument_Serif, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
+import Document from "./Document";
 import NavBar from "./NavBar";
 import Footer from "./Footer";
 import WebMCPTools from "./WebMCPTools";
@@ -77,9 +78,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="es"
-      data-scroll-behavior="smooth"
+    <Document
       className={`${instrumentSerif.variable} ${geistMono.variable} ${satoshi.variable}`}
     >
       <body className="antialiased">
@@ -97,6 +96,6 @@ export default function RootLayout({
         <RevealOnScroll />
         <Analytics />
       </body>
-    </html>
+    </Document>
   );
 }

@@ -4,14 +4,14 @@ import Link from 'next/link';
 import BrandMark from './BrandMark';
 import { usePathname } from 'next/navigation';
 import { WHATSAPP_URL, WHATSAPP_EN_URL } from './WhatsAppFloat';
-import { CONTACT_EN, CONTACT_ES, LINKS_ES } from './navigation';
+import { CONTACT_EN, CONTACT_ES, LINKS_ES, pageLanguage } from './navigation';
 
 const spanishLinks = [...LINKS_ES, CONTACT_ES, { href: '/en', label: 'English · Relocation services' }];
 const englishLinks = [CONTACT_EN, { href: '/', label: 'Español · Sitio principal' }];
 
 export default function Footer() {
   const pathname = usePathname();
-  const isEnglish = pathname === '/en' || pathname.startsWith('/en/');
+  const isEnglish = pageLanguage(pathname) === 'en';
 
   return (
     <footer className="site-footer" lang={isEnglish ? 'en' : 'es'}>
