@@ -88,7 +88,6 @@ export default async function PostPage({ params }: Params) {
       </header>
 
       <ProductFigure src={post.lead.src} alt={post.lead.alt} width={post.leadSize.width} height={post.leadSize.height} sizes="(min-width: 800px) 736px, 100vw" priority />
-      {post.institution.startsWith('AENA') && <p className="body-copy text-sm">En esta nota, «Aula» se refiere al entorno de planificación de AENA.</p>}
 
       {/* Body */}
       <div className="mt-12">
