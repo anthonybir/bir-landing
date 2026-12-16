@@ -35,7 +35,7 @@ export default function HomePage() {
           <h1 id="home-title" className="display display-hero">Hola, soy <br />Anthony Bir.</h1>
           <p className="profile-intro">
             Dirijo un colegio y llevo la tesorería de una red de iglesias en Paraguay.
-            También desarrollo los sistemas que usamos en ambas organizaciones. Me apoyo en la inteligencia artificial y reviso lo que produce.
+            También desarrollo los sistemas que usamos en ambas organizaciones.
           </p>
           <p className="body-copy">Fundé <Link href="/servicios" className="link-quiet">ABN · Agencia Bir Núñez</Link> para ayudar a otras organizaciones a resolver problemas similares.</p>
           <Link href="/casos" className="profile-work-link">Ver mi trabajo <span aria-hidden="true">↗</span></Link>

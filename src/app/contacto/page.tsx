@@ -7,16 +7,10 @@ export const metadata = pageMetadata('Contacto para sistemas de gestión e IA', 
 export default function ContactoPage() {
   return (
     <section className="page-container page-intro">
-      <p className="label-caps mb-6">Contacto</p>
-      <h1 className="display display-hero max-w-3xl">
+      <h1 className="display display-hero">
         Cuéntame qué necesitas resolver.
       </h1>
-      <p className="mt-8 max-w-xl font-sans text-base leading-relaxed text-gray-600">
-        Puedes escribirme por WhatsApp, por correo o desde este formulario.
-        Si todavía no tienes claro qué necesitas, cuéntame qué está pasando.
-      </p>
-
-      <div className="mt-16 grid gap-12 md:grid-cols-[1.4fr_1fr] md:gap-16">
+      <div className="mt-10 grid gap-12 md:grid-cols-[1.4fr_1fr] md:gap-16">
         <ContactForm />
 
         <aside className="space-y-10 md:pt-2" aria-label="Otras vías de contacto">
