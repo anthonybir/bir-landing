@@ -5,7 +5,7 @@ import { absoluteUrl, PERSON_ID } from '../site-information';
 
 export const metadata = pageMetadata(
   'Mi historia',
-  'La trayectoria de Anthony Bir: ventas de exportación, proyectos internacionales, logística, dirección educativa, tesorería y sistemas.',
+  'De las ventas de exportación y la logística a la dirección de Nuevas Alturas. Te cuento cómo llegué hasta aquí.',
   '/historia',
 );
 

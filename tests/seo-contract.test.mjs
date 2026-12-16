@@ -70,3 +70,16 @@ test('structured data cannot close its script tag and preserves the original dat
   assert.ok(!html.includes('<'));
   assert.deepEqual(JSON.parse(html), data);
 });
+
+test('the document renders the route language before browser effects run', () => {
+  const navigation = compile('src/app/navigation.ts');
+  for (const [path, expected] of [['/en', 'en'], ['/en/', 'en'], ['/', 'es'], ['/enlace', 'es'], ['/blog', 'es']]) {
+    const Document = compile('src/app/Document.tsx', {
+      './navigation': navigation,
+      'next/navigation': { usePathname: () => path },
+    }).default;
+    const html = Document({ children: null, className: '' });
+    assert.equal(html.type, 'html');
+    assert.equal(html.props.lang, expected, path);
+  }
+});

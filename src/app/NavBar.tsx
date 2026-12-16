@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, ViewTransition } from 'react';
 import Link from 'next/link';
 import BrandMark from './BrandMark';
 import { usePathname } from 'next/navigation';
-import { CONTACT_EN, CONTACT_ES, LINKS_EN, LINKS_ES, navCurrent } from './navigation';
+import { CONTACT_EN, CONTACT_ES, LINKS_EN, LINKS_ES, navCurrent, pageLanguage } from './navigation';
 
 export default function NavBar() {
   const pathname = usePathname();
@@ -17,7 +17,7 @@ function Navigation({ pathname }: { pathname: string }) {
   const menuButton = useRef<HTMLButtonElement>(null);
   const abnButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
-  const isEnglish = pathname === '/en' || pathname.startsWith('/en/');
+  const isEnglish = pageLanguage(pathname) === 'en';
   const links = isEnglish ? LINKS_EN : LINKS_ES;
   const contact = isEnglish ? CONTACT_EN : CONTACT_ES;
 
@@ -25,10 +25,6 @@ function Navigation({ pathname }: { pathname: string }) {
     setOpen(false);
     setExpanded(false);
   }
-
-  useEffect(() => {
-    document.documentElement.lang = isEnglish ? 'en' : 'es';
-  }, [isEnglish]);
 
   useEffect(() => {
     if (!open && !expanded) return;

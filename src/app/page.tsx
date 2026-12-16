@@ -3,12 +3,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import BrandMark from './BrandMark';
 import JsonLd from './JsonLd';
-import { absoluteUrl, PERSON_ID, CAREER, SITE_DESCRIPTION, SITE_TITLE } from './site-information';
+import { absoluteUrl, PERSON_ID, CAREER, SITE_TITLE } from './site-information';
 import { WHATSAPP_URL } from './WhatsAppFloat';
 
 export const metadata: Metadata = {
   title: { absolute: SITE_TITLE },
-  description: SITE_DESCRIPTION,
   alternates: { canonical: '/' },
 };
 

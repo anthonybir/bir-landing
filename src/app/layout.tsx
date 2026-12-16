@@ -3,6 +3,7 @@ import { ViewTransition } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { Instrument_Serif, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
+import Document from "./Document";
 import NavBar from "./NavBar";
 import Footer from "./Footer";
 import WebMCPTools from "./WebMCPTools";
@@ -33,17 +34,19 @@ const satoshi = localFont({
   weight: "400 700",
 });
 
+const homeDescription = 'Dirijo un colegio y llevo la tesorería de una red de iglesias en Paraguay. También desarrollo los sistemas que usamos a diario.';
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     template: '%s | Anthony Bir',
     default: SITE_TITLE,
   },
-  description: SITE_DESCRIPTION,
-  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION, images: ["/opengraph-image"] },
+  description: homeDescription,
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: homeDescription, images: ["/opengraph-image"] },
   openGraph: {
     title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
+    description: homeDescription,
     url: absoluteUrl(),
     siteName: "Anthony Bir",
     locale: "es_ES",
@@ -75,9 +78,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="es"
-      data-scroll-behavior="smooth"
+    <Document
       className={`${instrumentSerif.variable} ${geistMono.variable} ${satoshi.variable}`}
     >
       <body className="antialiased">
@@ -95,6 +96,6 @@ export default function RootLayout({
         <RevealOnScroll />
         <Analytics />
       </body>
-    </html>
+    </Document>
   );
 }

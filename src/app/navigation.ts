@@ -26,6 +26,10 @@ function within(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+export function pageLanguage(pathname: string): 'en' | 'es' {
+  return within(pathname, '/en') ? 'en' : 'es';
+}
+
 export function navCurrent(pathname: string, link: NavLink): 'page' | 'true' | undefined {
   if (link.href.includes('#')) return undefined;
   if (within(pathname, link.href)) return 'page';
