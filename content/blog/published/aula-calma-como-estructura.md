@@ -75,7 +75,3 @@ No escondimos lo esencial detrás de un menú. Reordenamos la misma información
 ## Qué buscamos
 
 El rediseño funciona si el docente cierra la computadora y sabe dónde quedó y cuál es el próximo paso.
-
-Para eso, la herramienta debe conservar el contexto y dejar claro cómo continuar.
-
-Quitamos lo que estorbaba y dejamos clara la próxima decisión.

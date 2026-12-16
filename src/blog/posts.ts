@@ -27,9 +27,9 @@ export type Post = PostMeta & {
 const POSTS: readonly PostMeta[] = [
   {
     slug: 'planes-semanales-v2',
-    title: 'Planes Semanales V2: cinco formas de acompañar al grupo',
+    title: 'Cinco formas de preparar una semana de clases',
     description:
-      'El docente puede cambiar el ritmo y la forma de enseñar sin perder la capacidad anual, la evaluación institucional ni su decisión final.',
+      'En Nuevas Alturas, el docente puede adaptar la clase a su grupo sin cambiar lo que va a evaluar.',
     dateISO: '2026-08-04',
     tag: 'Educación · Producto',
     institution: 'AENA · Nuevas Alturas',
@@ -40,9 +40,9 @@ const POSTS: readonly PostMeta[] = [
   },
   {
     slug: 'aula-calma-como-estructura',
-    title: 'Quitamos ruido de la planificación docente',
+    title: 'Qué quitamos de la pantalla de planificación docente',
     description:
-      'Rediseñamos la planificación de Aula para que cada docente vea dónde está, qué sigue y qué decisión le corresponde.',
+      'Al revisar la pantalla con la que planifican los docentes, encontramos botones que estorbaban. Empezamos por quitarlos.',
     dateISO: '2026-06-20',
     tag: 'Diseño · Producto',
     institution: 'AENA · Nuevas Alturas',
@@ -66,9 +66,9 @@ const POSTS: readonly PostMeta[] = [
   },
   {
     slug: 'ia-aula-planificacion-docente',
-    title: 'La IA propone. El docente decide.',
+    title: 'Cómo usamos la IA para preparar las clases en Nuevas Alturas',
     description:
-      'Así usamos inteligencia artificial en Aula para preparar planes y materiales sin quitar autoridad al docente.',
+      'La IA prepara un borrador con el currículo del MEC. El docente lo revisa y decide qué le sirve para su grupo.',
     dateISO: '2026-06-10',
     tag: 'Educación · IA responsable',
     institution: 'AENA · Nuevas Alturas',

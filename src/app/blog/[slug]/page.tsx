@@ -95,16 +95,9 @@ export default async function PostPage({ params }: Params) {
         <Article body={post.body} />
       </div>
 
-      {/* CTA */}
-      <div className="mt-16 flex flex-col items-start gap-6">
-        <p className="max-w-xl font-sans text-base text-gray-600">
-          Si te encuentras con un problema parecido en tu organización,
-          cuéntame cómo lo estás resolviendo.
-        </p>
-        <div className="flex flex-wrap items-center gap-6">
-          <Link href="/contacto" className="btn-primary">Escríbeme</Link>
-          <Link href="/blog" className="link-quiet">Volver a las notas</Link>
-        </div>
+      <div className="mt-16 flex flex-wrap items-center gap-6">
+        <Link href="/contacto" className="link-quiet">Escríbeme</Link>
+        <Link href="/blog" className="link-quiet">Volver a las notas</Link>
       </div>
     </article>
   );

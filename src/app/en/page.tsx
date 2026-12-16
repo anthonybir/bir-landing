@@ -40,60 +40,34 @@ const scope = [
 
 const phases = [
   {
-    num: '01',
-    title: 'US-side preparation',
-    time: 'Before travel',
-    desc: 'You gather FBI background checks, vital records and apostilles at origin. We tell you exactly what to order and review everything before you ship it.',
+    title: 'Before you travel',
+    desc: 'We tell you which documents to order in the US, including FBI background checks, vital records and apostilles. We review them before you ship them.',
   },
   {
-    num: '02',
-    title: 'Arrival and first meeting',
-    time: 'On arrival',
-    desc: 'When you arrive, we meet to check your documents together and schedule the appointments.',
+    title: 'Once you’re here',
+    desc: 'We meet to check your documents and schedule your appointments. We arrange translations and notarizations and go with you to your local appointments.',
   },
   {
-    num: '03',
-    title: 'Local paperwork',
-    time: 'Local appointments',
-    desc: 'Translations, notarizations, Interpol and police certificates. We go with you to each step.',
-  },
-  {
-    num: '04',
-    title: 'Application and decision',
-    time: 'Authority review',
-    desc: 'We prepare the filing for Dirección Nacional de Migraciones and follow the application through its decision. Approval rests with Migraciones.',
+    title: 'While you wait',
+    desc: 'We file your application with the Dirección Nacional de Migraciones and keep you updated in English. Migraciones makes the final decision.',
   },
 ] as const;
 
 const pricing = [
   'Itemized quotes in USD: government fees, translations, notarizations and our professional fee, each on its own line.',
   'Each quote states the Banco Central del Paraguay reference exchange rate used.',
-  'Milestone payments tied to real progress, not lump sums up front.',
+  'You pay in stages as we complete the work.',
   'Government fees are charged at cost, with documentation. We discuss any change to the estimate before you commit.',
-] as const;
-
-const credibility = [
-  {
-    title: 'We live here',
-    desc: 'ABN is run by a US-born, fully bilingual director based in Lambaré. We have been through the same process we manage for you.',
-  },
-  {
-    title: 'A clear written scope',
-    desc: 'You receive the agreed scope, responsibilities and an itemized quote in writing. Our team coordinates the administrative and legal work.',
-  },
-  {
-    title: 'We run institutions in Paraguay',
-    desc: 'Our team operates a K-12 school and the national treasury system of a 30-church organization. We handle Paraguayan paperwork every day.',
-  },
 ] as const;
 
 export default function RelocationPage() {
   return (
     <div lang="en">
-      <PageIntro label="ABN · Lambaré, Paraguay · Relocation services" title="Paraguay residency, handled in English.">
-        <p>We coordinate the Paraguayan side of your family’s temporary residency application: documents, translations, local appointments and filing. You know what comes next and what it costs.</p>
+      <PageIntro label="ABN · Lambaré, Paraguay · Relocation services" title="Moving to Paraguay?">
+        <p>I’m Anthony Bir. I was born in the United States and live in Lambaré, Paraguay. I’ve been through the residency process myself.</p>
+        <p>I run a school here and work with local institutions every day. My team at ABN and I help families apply for temporary residency in Paraguay. We walk you through the paperwork in English.</p>
         <div className="mt-8 flex flex-wrap items-center gap-6">
-          <a href="#contact" className="btn-primary">Discuss your move</a>
+          <a href="#contact" className="btn-primary">Tell me about your move</a>
           <a href={WHATSAPP_EN_URL} target="_blank" rel="noopener noreferrer" className="link-quiet">Chat on WhatsApp</a>
         </div>
       </PageIntro>
@@ -119,14 +93,10 @@ export default function RelocationPage() {
       {/* Process */}
       <section className="page-container page-section" aria-label="How it works">
         <p className="label-caps mb-10">How it works</p>
-        <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-10 md:grid-cols-3">
           {phases.map((p) => (
-            <article key={p.num} className="min-w-0">
-              <div className="flex flex-wrap items-baseline gap-3">
-                <span className="font-mono text-xs text-gray-600">{p.num}</span>
-                <span className="label-caps">{p.time}</span>
-              </div>
-              <h2 className="mt-6 font-sans text-base font-semibold text-gray-900">{p.title}</h2>
+            <article key={p.title} className="min-w-0">
+              <h2 className="font-sans text-base font-semibold text-gray-900">{p.title}</h2>
               <p className="mt-3 font-sans text-base leading-relaxed text-gray-600">{p.desc}</p>
             </article>
           ))}
@@ -152,20 +122,12 @@ export default function RelocationPage() {
         </div>
       </section>
 
-      {/* Why ABN. The one dark surface on this page. */}
-      <section className="teal-band mb-16 md:mb-20" aria-label="Why ABN">
-        <div className="page-container py-16 md:py-20">
-          <p className="label-caps mb-10">Why ABN</p>
-          <div className="grid gap-x-12 gap-y-10 md:grid-cols-3">
-            {credibility.map((c) => (
-              <div key={c.title}>
-                <h2 className="font-sans text-base font-semibold text-brand-cream">{c.title}</h2>
-                <p className="mt-3 font-sans text-base leading-relaxed text-brand-cream-muted">
-                  {c.desc}
-                </p>
-              </div>
-            ))}
-          </div>
+      <section className="teal-band mb-16 md:mb-20" aria-labelledby="scope-title">
+        <div className="page-container grid gap-8 py-16 md:grid-cols-2 md:py-20">
+          <h2 className="display section-title" id="scope-title">What you’ll get in writing</h2>
+          <p className="font-sans text-base leading-relaxed text-brand-cream">
+            We’ll send you an itemized quote and spell out what we’ll handle and what you’ll need to do. Our team coordinates the administrative and legal work in Paraguay.
+          </p>
         </div>
       </section>
 
@@ -174,10 +136,9 @@ export default function RelocationPage() {
         <div className="py-4">
           <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
             <div className="max-w-lg">
-              <h2 className="display section-title">Tell us about your family.</h2>
+              <h2 className="display section-title">Tell me about your family.</h2>
               <p className="mt-3 font-sans text-base text-gray-600">
-                Write a few lines: how many adults, how many children, your
-                timeline. We reply within 48 business hours to confirm the information
+                Let me know who’s moving with you and when you plan to arrive. Please include the number of adults and children. We reply within 48 business hours to confirm the information
                 needed for an itemized quote.
               </p>
             </div>

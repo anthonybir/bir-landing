@@ -11,9 +11,9 @@ const cases = [
     inst: 'AENA',
     sector: 'Educación · Asociación Educativa Nuevas Alturas',
     antes:
-      'En 2020, papel y lápiz, riesgo de cierre por COVID y una morosidad institucional del 70%.',
+      'Cuando asumí la presidencia del Consejo en 2020, llevábamos los registros en papel. En plena pandemia, con una morosidad del 70 %, el colegio corría el riesgo de cerrar.',
     ahora:
-      'Planificación anual y semanal de inicial a bachillerato, libreta digital, portal de padres y coordinación académica con apoyo de IA y referencias del MEC. Unos 300 alumnos. En producción desde 2024.',
+      'Tenemos unos 300 alumnos. Desde 2024 usamos el sistema para planificar las clases, preparar las libretas y mantener informadas a las familias a través del portal de padres.',
     kpi: { num: '70% → 2,9%', label: 'Morosidad en tres años de dirección directa' },
     system: 'aena',
   },
@@ -24,7 +24,7 @@ const cases = [
     antes:
       'Cada congregación llevaba su propia hoja de cálculo. Faltaba una forma de reunir los registros y seguir los movimientos.',
     ahora:
-      'Contabilidad institucional por partida doble, auditable, con informes por sede y cierre mensual de un día. Unas 30 iglesias. En producción desde 2024.',
+      'Desde 2024 llevamos la contabilidad por partida doble en un mismo sistema. Hoy podemos revisar los movimientos de cada sede y cerrar el mes en un día para unas 30 iglesias.',
     kpi: { num: '1 día', label: 'Cierre mensual consolidado' },
     system: 'ipu',
   },
@@ -33,10 +33,10 @@ const cases = [
     inst: 'IBA',
     sector: 'Editorial · Instituto Bíblico Apostólico',
     antes:
-      'Formación pastoral sin estándar común: cada docente con su propio material.',
+      'Cada docente preparaba sus clases con su propio material.',
     ahora:
-      'Marco curricular y editorial bajo un solo estándar. Aula organiza cursos, fuentes y preparación de materiales. Los docentes revisan el trabajo antes de su aprobación.',
-    kpi: { num: '1 estándar', label: 'Marco curricular y editorial único' },
+      'Ahora compartimos un marco curricular y editorial. En Aula, los docentes consultan las fuentes de cada curso y preparan los materiales para su revisión.',
+    label: 'Un programa común para la formación pastoral',
     system: 'aula',
   },
 ] as const;
@@ -44,8 +44,8 @@ const cases = [
 export default function CasosPage() {
   return (
     <>
-      <PageIntro label="Casos" title="El trabajo en AENA, IPU Paraguay e IBA.">
-        <p>Estos casos muestran el punto de partida, los cambios y el sistema que usa cada organización. Los resultados forman parte del trabajo de dirección, tesorería y formación.</p>
+      <PageIntro label="Casos" title="Los sistemas que usamos">
+        <p>En el colegio, en la tesorería de la iglesia y en la formación pastoral hemos tenido que resolver problemas distintos. Aquí puedes ver cómo trabajábamos antes y qué usamos hoy.</p>
       </PageIntro>
       <section className="page-container" aria-label="Casos de trabajo">
         {cases.map((item, index) => (
@@ -54,7 +54,10 @@ export default function CasosPage() {
               <div>
                 <p className="label-caps case-index">0{index + 1} · {item.sector}</p>
                 <h2 className="case-name" id={`${item.id}-title`}>{item.inst}</h2>
-                <p className="case-result"><strong>{item.kpi.num}</strong><br />{item.kpi.label}</p>
+                <p className="case-result">
+                  {'kpi' in item ? <><strong>{item.kpi.num}</strong><br />{item.kpi.label}</> : item.label}
+                </p>
+                {item.system === 'aula' && <Link href="/aula" className="link-quiet mt-6 inline-block">Conocer Aula ↗</Link>}
               </div>
               <dl className="case-story">
                 <div><dt className="label-caps">El punto de partida</dt><dd>{item.antes}</dd></div>
@@ -65,16 +68,7 @@ export default function CasosPage() {
           </article>
         ))}
       </section>
-      <section className="teal-band" aria-label="Sistemas propios">
-        <div className="page-container py-16 md:py-20 grid gap-8 md:grid-cols-2">
-          <h2 className="display section-title">Cada organización necesita su propio sistema.</h2>
-          <div className="font-sans text-base leading-relaxed text-brand-cream">
-            <p>AENA tiene su sistema de gestión escolar. IPU Paraguay, su sistema de tesorería. Aula organiza el trabajo académico y editorial de formación. Los sistemas comparten criterios de diseño y revisión, pero cada uno responde a un trabajo distinto.</p>
-            <Link href="/aula" className="link-quiet mt-6 inline-block">Conocer Aula</Link>
-          </div>
-        </div>
-      </section>
-      <ContactClose title="¿Reconoces alguno de estos problemas?">Cuéntame qué ocurre en tu organización y qué necesitas mejorar. Empecemos por ahí.</ContactClose>
+      <ContactClose title="¿Te pasa algo parecido?">Cuéntame cómo lo estás resolviendo en tu organización.</ContactClose>
     </>
   );
 }

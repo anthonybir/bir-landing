@@ -35,9 +35,9 @@ export default function HomePage() {
           <h1 id="home-title" className="display display-hero">Hola, soy <br />Anthony Bir.</h1>
           <p className="profile-intro">
             Dirijo un colegio y llevo la tesorería de una red de iglesias en Paraguay.
-            También construyo los sistemas que usamos en el trabajo diario, con apoyo de IA y revisión humana.
+            También desarrollo los sistemas que usamos en ambas organizaciones. Me apoyo en la inteligencia artificial y reviso lo que produce.
           </p>
-          <p className="body-copy">Soy fundador de <Link href="/servicios" className="link-quiet">ABN · Agencia Bir Núñez</Link>, donde llevo esa experiencia a otras organizaciones.</p>
+          <p className="body-copy">Fundé <Link href="/servicios" className="link-quiet">ABN · Agencia Bir Núñez</Link> para ayudar a otras organizaciones a resolver problemas similares.</p>
           <Link href="/casos" className="profile-work-link">Ver mi trabajo <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
@@ -57,7 +57,6 @@ export default function HomePage() {
 
       <section id="trayectoria" className="page-container profile-section" aria-labelledby="trayectoria-title">
         <div className="profile-section-heading">
-          <p className="label-caps">Trayectoria</p>
           <h2 id="trayectoria-title" className="display section-title">Mi trayectoria.</h2>
         </div>
         <div className="profile-list">
