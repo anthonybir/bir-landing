@@ -25,7 +25,6 @@ export default function IaGobernadaPage() {
       <PageIntro label="ABN · Inteligencia artificial" title="Cómo usamos la inteligencia artificial.">
         <p>Cuando incorporamos IA al sistema de tesorería de IPU Paraguay, tuvimos que decidir hasta dónde podía intervenir.</p>
         <p>Que la IA sugiera cómo clasificar un gasto me parece útil. Que lo registre en la contabilidad sin que el tesorero lo revise es otra cosa.</p>
-        <p>Ese mismo criterio aplicamos en los sistemas que construimos en ABN.</p>
       </PageIntro>
       <section id="ejemplos" className="page-container page-section" aria-labelledby="examples-title">
         <h2 id="examples-title" className="display section-title">Algunos ejemplos</h2>
