@@ -2,7 +2,7 @@ Planificar bien una clase toma mucho tiempo.
 
 Hay que ordenar el currículo, preparar materiales, pensar actividades, redactar evaluaciones y escribir informes para las familias. Mucho de ese trabajo empieza cuando la jornada escolar ya terminó.
 
-En **Nuevas Alturas**, la escuela de **AENA**, construimos **Aula** para ordenar ese trabajo. Después incorporamos inteligencia artificial a la planificación.
+En **Nuevas Alturas** construimos **Aula** para que los docentes pudieran planificar sus clases. Después incorporamos la IA para preparar el primer borrador.
 
 ## Nada se publica solo
 

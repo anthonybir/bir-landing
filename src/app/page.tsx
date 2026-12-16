@@ -38,7 +38,7 @@ export default function HomePage() {
             También desarrollo los sistemas que usamos en ambas organizaciones.
           </p>
           <p className="body-copy">Fundé <Link href="/servicios" className="link-quiet">ABN · Agencia Bir Núñez</Link> para ayudar a otras organizaciones a resolver problemas similares.</p>
-          <Link href="/casos" className="profile-work-link">Ver mi trabajo <span aria-hidden="true">↗</span></Link>
+          <Link href="/casos" className="link-quiet">Ver mi trabajo</Link>
         </div>
       </section>
 

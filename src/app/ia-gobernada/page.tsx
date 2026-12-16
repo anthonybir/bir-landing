@@ -54,8 +54,8 @@ export default function IaGobernadaPage() {
           Elegiría una tarea que tu equipo conoce bien y cuyo resultado puede comprobar. Así podemos evaluar cuánto tiempo ahorra, dónde se equivoca y si vale la pena incorporarla.
         </p>
         <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4 font-sans text-base">
-          <Link href="/servicios" className="link-quiet">Cómo desarrollamos los sistemas ↗</Link>
-          <Link href="/casos" className="link-quiet">Ver nuestros casos ↗</Link>
+          <Link href="/servicios" className="link-quiet">Cómo desarrollamos los sistemas</Link>
+          <Link href="/casos" className="link-quiet">Ver nuestros casos</Link>
         </div>
       </section>
       <ContactClose title="¿Qué tarea tienes en mente?">Cuéntame cómo la hacen hoy y qué te gustaría mejorar.</ContactClose>

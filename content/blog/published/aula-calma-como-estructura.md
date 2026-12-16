@@ -1,12 +1,4 @@
-Al revisar la planificación de **Aula**, encontramos botones y opciones que estorbaban. Empezamos por quitarlos.
-
-La planificación está en el centro del trabajo docente de **Nuevas Alturas**, la escuela de **AENA**. Si esa pantalla es difícil de usar, planificar cuesta más. La rediseñamos para que el docente pueda ubicarse y empezar sin descifrarla.
-
-Queríamos que el docente viera de inmediato dónde estaba, qué seguía y qué decisión debía tomar.
-
-## Primero, el curso
-
-Aula abre con una sola pregunta: ¿con qué curso vas a trabajar?
+En **Nuevas Alturas**, los docentes usan **Aula** para planificar sus clases. Al abrir la pantalla, lo primero que necesitan es elegir el curso.
 
 Las demás opciones aparecen después de elegir.
 

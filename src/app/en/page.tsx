@@ -29,13 +29,13 @@ export const metadata: Metadata = {
 };
 
 const scope = [
-  'Review of your US-origin apostilled documents for completeness and fit for Migraciones requirements.',
-  'Certified Spanish translations where required, coordinated with a Paraguayan certified translator.',
-  'Notarized copies at a Paraguayan escribanía for every original submitted to Migraciones.',
-  'We accompany you to Interpol in Asunción and help with the Paraguayan police background certificate.',
-  'Preparation and filing of the sworn declarations required by Migraciones.',
-  'Submission and follow-up of your Temporary Residency application until resolution.',
-  'Updates in English or Spanish throughout the process.',
+  'We check your apostilled US documents against the requirements from Migraciones.',
+  'If you need Spanish translations, we arrange them with a certified translator in Paraguay.',
+  'A local escribanía notarizes a copy of each original you submit to Migraciones.',
+  'We go with you to Interpol in Asunción and help you get your Paraguayan police background certificate.',
+  'We prepare and file the sworn declarations Migraciones requires.',
+  'We submit your temporary residency application and follow up until Migraciones makes a decision.',
+  'We keep you updated in English or Spanish.',
 ] as const;
 
 const phases = [
@@ -54,10 +54,10 @@ const phases = [
 ] as const;
 
 const pricing = [
-  'Itemized quotes in USD: government fees, translations, notarizations and our professional fee, each on its own line.',
-  'Each quote states the Banco Central del Paraguay reference exchange rate used.',
+  'Your quote lists government fees, translations, notarizations and our fee separately in US dollars.',
+  'We show which Banco Central del Paraguay reference rate we used.',
   'You pay in stages as we complete the work.',
-  'Government fees are charged at cost, with documentation. We discuss any change to the estimate before you commit.',
+  'We charge government fees at cost and provide documentation. We discuss any change to the estimate before you commit.',
 ] as const;
 
 export default function RelocationPage() {

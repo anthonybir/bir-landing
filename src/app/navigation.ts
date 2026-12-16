@@ -1,24 +1,33 @@
-export type NavLink = { href: string; label: string; section?: readonly string[] };
+export type NavLink = { href: string; label: string; section?: readonly NavLink[] };
 
-/** ABN pages without a menu entry of their own belong to the ABN section. */
+const services = { href: '/servicios', label: 'Servicios' };
+
 export const LINKS_ES: readonly NavLink[] = [
   { href: '/historia', label: 'Historia' },
-  { href: '/servicios', label: 'ABN', section: ['/casos', '/nosotros', '/ia-gobernada', '/aula'] },
+  {
+    href: services.href,
+    label: 'ABN',
+    section: [
+      services,
+      { href: '/casos', label: 'Casos' },
+      { href: '/nosotros', label: 'Equipo' },
+      { href: '/ia-gobernada', label: 'Inteligencia artificial' },
+      { href: '/aula', label: 'Aula' },
+    ],
+  },
   { href: '/blog', label: 'Blog' },
 ];
 
 export const LINKS_EN: readonly NavLink[] = [{ href: '/', label: 'Español' }];
+export const CONTACT_ES = { href: '/contacto', label: 'Contacto' };
+export const CONTACT_EN = { href: '/en#contact', label: 'Contact' };
 
 function within(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/**
- * `aria-current` for a menu link: 'page' on the link's own route, 'true' on a
- * page of its section. Hash links point into the home and never mark a route.
- */
 export function navCurrent(pathname: string, link: NavLink): 'page' | 'true' | undefined {
   if (link.href.includes('#')) return undefined;
   if (within(pathname, link.href)) return 'page';
-  return link.section?.some((href) => within(pathname, href)) ? 'true' : undefined;
+  return link.section?.some(({ href }) => within(pathname, href)) ? 'true' : undefined;
 }

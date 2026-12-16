@@ -1,6 +1,6 @@
 Un grupo no necesita la misma clase todas las semanas. A veces necesita más guía. Otras veces necesita hacer, conversar o elegir.
 
-El plan puede cambiar de ritmo sin perder su fuente. Esa es la idea detrás de **Planes Semanales V2** en Aula, la plataforma académica de **AENA · Nuevas Alturas**.
+Por eso incorporamos **Planes Semanales V2** a **Aula**, el sistema que usamos en **Nuevas Alturas** para planificar las clases.
 
 El docente puede elegir entre cinco estilos de enseñanza. La capacidad del plan anual y la forma de evaluar no cambian con cada opción.
 

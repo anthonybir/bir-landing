@@ -33,6 +33,23 @@ test('every ABN page marks the ABN menu item, and only that item', () => {
   }
 });
 
+test('the ABN submenu identifies exactly one destination for each page', () => {
+  const paths = ['/servicios', '/casos', '/nosotros', '/ia-gobernada', '/aula'];
+  assert.deepEqual(Array.from(abn.section, link => link.href), paths);
+  for (const path of paths) {
+    const active = abn.section.filter(link => nav.navCurrent(path, link) === 'page');
+    assert.deepEqual(Array.from(active, link => link.href), [path]);
+  }
+});
+
+test('Spanish contact opens the form and English contact stays on the relocation page', () => {
+  assert.equal(nav.CONTACT_ES.href, '/contacto');
+  assert.equal(nav.navCurrent('/contacto', nav.CONTACT_ES), 'page');
+  assert.equal(nav.navCurrent('/', nav.CONTACT_ES), undefined);
+  assert.equal(nav.CONTACT_EN.href, '/en#contact');
+  assert.equal(nav.navCurrent('/en', nav.CONTACT_EN), undefined);
+});
+
 test('personal pages and hash links never mark ABN', () => {
   for (const path of ['/', '/historia', '/blog', '/blog/una-nota', '/contacto', '/en', '/casosx']) {
     assert.equal(nav.navCurrent(path, abn), undefined, path);
