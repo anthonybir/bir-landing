@@ -550,7 +550,10 @@ textarea.field-input {
 .method-row { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: 3rem; padding-bottom: 3rem; }
 .method-row:last-of-type { padding-bottom: 0; }
 .method-row h3 { font: 400 clamp(2rem, 3vw, 2.75rem)/1.1 var(--font-display); margin-block: 1rem; }
-.journal-list { display: grid; gap: 4rem; }
+.journal-list { display: grid; gap: 3rem; }
+@media (min-width: 900px) {
+  .journal-entry:first-child { grid-template-columns: 1.1fr 0.9fr; padding-bottom: 3rem; border-bottom: 1px solid var(--gray-200); }
+}
 .journal-entry { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 3rem; align-items: center; color: inherit; }
 /* One frame for every lead image: fill it from the top instead of letterboxing tall screenshots. */
 .journal-entry-image { width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: top; background: var(--gray-100); }
