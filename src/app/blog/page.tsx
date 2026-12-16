@@ -12,7 +12,7 @@ export default function BlogPage() {
   return (
     <>
       <PageIntro label="Blog" title="Notas de mi trabajo.">
-        <p>Aquí escribo sobre gestión, diseño y uso de IA en los sistemas que construyo. Cada nota cuenta el trabajo y las decisiones de su fecha de publicación.</p>
+        <p>Aquí comparto lo que voy aprendiendo al dirigir el colegio, llevar la tesorería y desarrollar nuestros sistemas.</p>
       </PageIntro>
       {/* Posts */}
       <section className="page-container page-section" aria-label="Publicaciones">
