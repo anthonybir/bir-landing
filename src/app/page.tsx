@@ -76,7 +76,7 @@ export default function HomePage() {
           <h2 id="contacto-title" className="display section-title">Hablemos.</h2>
         </div>
         <div className="profile-actions">
-          <a href="mailto:anthony@bir.com.py" className="btn-primary">Escríbeme</a>
+          <Link href="/contacto" className="btn-primary">Escríbeme</Link>
           <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary">WhatsApp</a>
         </div>
       </section>

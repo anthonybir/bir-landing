@@ -4,7 +4,7 @@ import { absoluteUrl, ABN_ORGANIZATION } from '../site-information';
 import { PageIntro, ContactClose } from '../PageLayout';
 import { pageMetadata } from '../page-metadata';
 
-export const metadata = pageMetadata('Sistemas de gestión e IA en Paraguay', 'En ABN desarrollamos sistemas de gestión en Paraguay a partir de lo que aprendimos en el colegio y en la tesorería.', '/servicios', 'ABN');
+export const metadata = pageMetadata('Sistemas de gestión en Paraguay', 'En ABN desarrollamos sistemas de gestión en Paraguay a partir de lo que aprendimos en el colegio y en la tesorería.', '/servicios', 'ABN');
 
 const modes = [
   {

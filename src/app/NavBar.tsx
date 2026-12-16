@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, ViewTransition } from 'react';
+import { useEffect, useRef, ViewTransition } from 'react';
 import Link from 'next/link';
 import BrandMark from './BrandMark';
 import { usePathname } from 'next/navigation';
@@ -12,22 +12,19 @@ export default function NavBar() {
 }
 
 function Navigation({ pathname }: { pathname: string }) {
-  const [open, setOpen] = useState(false);
-  const [expanded, setExpanded] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
-  const abnButton = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDetailsElement>(null);
+  const abn = useRef<HTMLDetailsElement>(null);
   const header = useRef<HTMLElement>(null);
   const isEnglish = pageLanguage(pathname) === 'en';
   const links = isEnglish ? LINKS_EN : LINKS_ES;
   const contact = isEnglish ? CONTACT_EN : CONTACT_ES;
 
   function close() {
-    setOpen(false);
-    setExpanded(false);
+    if (menu.current) menu.current.open = false;
+    if (abn.current) abn.current.open = false;
   }
 
   useEffect(() => {
-    if (!open && !expanded) return;
     const outside = (event: Event) => {
       if (event.target instanceof Node && !header.current?.contains(event.target)) close();
     };
@@ -40,17 +37,15 @@ function Navigation({ pathname }: { pathname: string }) {
       document.removeEventListener('pointerdown', outside);
       document.removeEventListener('focusin', outside);
     };
-  }, [open, expanded]);
+  }, []);
 
   return (
     <header ref={header} className="site-header" lang={isEnglish ? 'en' : 'es'} onKeyDown={(event) => {
       if (event.key !== 'Escape') return;
-      if (expanded) {
-        setExpanded(false);
-        abnButton.current?.focus();
-      } else if (open) {
-        close();
-        menuButton.current?.focus();
+      const active = abn.current?.open ? abn.current : menu.current;
+      if (active?.open) {
+        active.open = false;
+        active.querySelector('summary')?.focus();
       }
     }}>
       <a href="#contenido" className="skip-link" onClick={close}>{isEnglish ? 'Skip to content' : 'Ir al contenido'}</a>
@@ -59,24 +54,18 @@ function Navigation({ pathname }: { pathname: string }) {
           <BrandMark width={44} height={35} />
           <span>Anthony Bir</span>
         </Link>
-        <button
-          type="button"
-          className="menu-toggle flex h-11 w-11 items-center justify-center text-gray-900 lg:hidden"
-          aria-expanded={open}
-          aria-controls="site-links"
-          aria-label={isEnglish ? (open ? 'Close menu' : 'Open menu') : (open ? 'Cerrar menú' : 'Abrir menú')}
-          onClick={() => { setOpen(!open); setExpanded(false); }}
-          ref={menuButton}
-        >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            {open ? (
-              <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            ) : (
-              <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            )}
-          </svg>
-        </button>
-        <div id="site-links" className={open ? 'site-links mobile-menu' : 'site-links'}>
+        <details ref={menu} className="mobile-menu lg:hidden" onToggle={event => {
+          if (!event.currentTarget.open && abn.current) abn.current.open = false;
+        }}>
+          <summary className="menu-toggle flex h-11 w-11 items-center justify-center text-gray-900"
+            aria-controls="site-links" aria-label={isEnglish ? 'Menu' : 'Menú'}>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+              <path d="M3 6h14M3 10h14M3 14h14" />
+              <path d="M5 5l10 10M15 5L5 15" />
+            </svg>
+          </summary>
+        </details>
+        <div id="site-links" className="site-links">
           {links.map(link => {
             const current = navCurrent(pathname, link);
             const mark = current && (
@@ -85,23 +74,22 @@ function Navigation({ pathname }: { pathname: string }) {
               </ViewTransition>
             );
             return link.section ? (
-              <div key={link.href} className="abn-menu" onBlur={event => {
-                if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setExpanded(false);
+              <details key={link.href} ref={abn} className="abn-menu" onBlur={event => {
+                if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
               }}>
-                <button type="button" ref={abnButton} className="nav-item" aria-expanded={expanded}
-                  aria-controls="abn-links" onClick={() => setExpanded(!expanded)}>
+                <summary className="nav-item">
                   {link.label}
                   <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true">
                     <path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.5" />
                   </svg>
                   {mark}
-                </button>
-                <div id="abn-links" className="abn-links" hidden={!expanded}>
+                </summary>
+                <div className="abn-links">
                   {link.section.map(l => (
                     <Link key={l.href} href={l.href} aria-current={navCurrent(pathname, l)} onClick={close}>{l.label}</Link>
                   ))}
                 </div>
-              </div>
+              </details>
             ) : (
               <Link key={link.href} href={link.href} className="nav-item" aria-current={current} onClick={close}>
                 {link.label}{mark}

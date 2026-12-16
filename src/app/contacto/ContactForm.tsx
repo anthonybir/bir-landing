@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ChangeEvent, type FormEvent } from 'react';
 
 import { ContactSchema, CONTACT_RATE_LIMIT_MESSAGE, CONTACT_RETRY_MESSAGE } from '@/lib/contact';
 
@@ -8,7 +8,6 @@ interface FormData {
   nombre: string;
   email: string;
   organizacion: string;
-  tipoInstitucion: string;
   mensaje: string;
   website: string; // honeypot
 }
@@ -20,7 +19,6 @@ const INITIAL: FormData = {
   nombre: '',
   email: '',
   organizacion: '',
-  tipoInstitucion: '',
   mensaje: '',
   website: '',
 };
@@ -36,7 +34,11 @@ function validate(data: FormData): FieldErrors {
   return errors;
 }
 
+// Only offer the JSON form once its submit handler is available.
+const subscribe = () => () => {};
+
 export default function ContactForm() {
+  const ready = useSyncExternalStore(subscribe, () => true, () => false);
   const [formData, setFormData] = useState<FormData>(INITIAL);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [submitted, setSubmitted] = useState(false);
@@ -53,7 +55,7 @@ export default function ContactForm() {
   const mensajeRef = useRef<HTMLTextAreaElement>(null);
 
   const handleChange = (
-    e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -125,6 +127,9 @@ export default function ContactForm() {
 
   return (
     <form
+      method="post"
+      action="/api/contact"
+      hidden={!ready}
       onSubmit={handleSubmit}
       className="contact-form"
       aria-busy={submitting}
@@ -132,7 +137,7 @@ export default function ContactForm() {
       toolname="prepare_contact_message"
       tooldescription="Prepares ABN's contact form with the visitor's reviewed message about their organization, processes, information, and decisions. The visitor must click Enviar mensaje to send it."
     >
-      <fieldset disabled={submitting}>
+      <fieldset disabled={!ready || submitting}>
       <div className="grid items-end gap-6 lg:grid-cols-2">
         <div>
           <label htmlFor="nombre" className="field-label">
@@ -184,7 +189,7 @@ export default function ContactForm() {
             </p>
           )}
         </div>
-        <div>
+        <div className="lg:col-span-2">
           <label htmlFor="organizacion" className="field-label field-label--optional">
             Organización · opcional
           </label>
@@ -200,29 +205,11 @@ export default function ContactForm() {
             onChange={handleChange}
           />
         </div>
-        <div>
-          <label htmlFor="tipoInstitucion" className="field-label field-label--optional">
-            Tipo de organización · opcional
-          </label>
-          <select
-            id="tipoInstitucion"
-            name="tipoInstitucion"
-            toolparamdescription="Type of organization represented by the visitor. Other organizations are welcome. Leave blank if unspecified."
-            className="field-input"
-            value={formData.tipoInstitucion}
-            onChange={handleChange}
-          >
-            <option value="">Seleccionar…</option>
-            <option value="Colegio / centro educativo">Colegio / centro educativo</option>
-            <option value="Iglesia / red eclesiástica">Iglesia / red eclesiástica</option>
-            <option value="Otra organización">Otra organización</option>
-          </select>
-        </div>
       </div>
 
       <div className="mt-6">
         <label htmlFor="mensaje" className="field-label">
-          ¿Qué necesitas resolver?
+          ¿En qué puedo ayudarte?
         </label>
         <textarea
           id="mensaje"
@@ -260,7 +247,7 @@ export default function ContactForm() {
 
       {submitError && (
         <p className="mt-6 font-sans text-base text-[var(--error,hsl(0_72%_51%))]" role="alert">
-          {submitError} Puedes escribirnos directamente a{' '}
+          {submitError} Puedes escribirme a{' '}
           <a href="mailto:anthony@bir.com.py" className="underline underline-offset-4">anthony@bir.com.py</a>.
         </p>
       )}
