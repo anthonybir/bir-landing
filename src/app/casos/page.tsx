@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { PageIntro, ContactClose } from '../PageLayout';
 import ProductGallery from '../ProductGallery';
 import { pageMetadata } from '../page-metadata';
 
@@ -44,31 +43,32 @@ const cases = [
 export default function CasosPage() {
   return (
     <>
-      <PageIntro label="Casos" title="Los sistemas que usamos">
-        <p>En el colegio, en la tesorería de la iglesia y en la formación pastoral hemos tenido que resolver problemas distintos. Aquí puedes ver cómo trabajábamos antes y qué usamos hoy.</p>
-      </PageIntro>
-      <section className="page-container" aria-label="Casos de trabajo">
+      <section className="page-container case-list" aria-labelledby="cases-title">
+        <h1 id="cases-title" className="display display-hero">Los sistemas que usamos</h1>
         {cases.map((item, index) => (
           <article className="case-study" id={item.id} key={item.id} aria-labelledby={`${item.id}-title`}>
             <div className="case-overview">
               <div>
-                <p className="label-caps case-index">0{index + 1} · {item.sector}</p>
+                <p className="label-caps case-index">{item.sector}</p>
                 <h2 className="case-name" id={`${item.id}-title`}>{item.inst}</h2>
                 <p className="case-result">
                   {'kpi' in item ? <><strong>{item.kpi.num}</strong><br />{item.kpi.label}</> : item.label}
                 </p>
-                {item.system === 'aula' && <Link href="/aula" className="link-quiet mt-6 inline-block">Conocer Aula ↗</Link>}
+                {item.system === 'aula' && <Link href="/aula" className="link-quiet mt-6 inline-block">Conocer Aula</Link>}
               </div>
-              <dl className="case-story">
-                <div><dt className="label-caps">El punto de partida</dt><dd>{item.antes}</dd></div>
-                <div><dt className="label-caps">Qué cambió</dt><dd>{item.ahora}</dd></div>
-              </dl>
+              <div className="body-copy">
+                <p>{item.antes}</p>
+                <p className="mt-4">{item.ahora}</p>
+              </div>
             </div>
             <ProductGallery system={item.system} priority={index === 0} />
           </article>
         ))}
       </section>
-      <ContactClose title="¿Te pasa algo parecido?">Cuéntame cómo lo estás resolviendo en tu organización.</ContactClose>
+      <div className="page-container page-section flex flex-wrap items-center gap-x-8 gap-y-4">
+        <h2 className="display section-title">¿Te pasa algo parecido?</h2>
+        <Link href="/contacto" className="link-quiet">Escríbeme</Link>
+      </div>
     </>
   );
 }
