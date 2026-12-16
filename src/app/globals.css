@@ -567,6 +567,9 @@ textarea.field-input {
   gap: clamp(3rem, 8vw, 8rem);
   padding-block: 4rem;
 }
+@media (min-width: 900px) and (min-height: 32rem) {
+  .team > header { position: sticky; top: 7rem; align-self: start; }
+}
 .team-member { padding-bottom: 2rem; }
 .team-member + .team-member { border-top: 1px solid var(--gray-200); padding-top: 2rem; }
 .case-list { max-width: 64rem; padding-top: 4rem; }

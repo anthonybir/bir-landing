@@ -19,7 +19,7 @@ export default function NosotrosPage() {
       <section className="page-container team" aria-labelledby="team-title">
         <header>
           <h1 id="team-title" className="display display-hero">Quiénes somos</h1>
-          <p className="body-copy mt-6">Cuando desarrollamos el sistema del colegio, tuvimos que entender cómo prepara una clase un docente y cómo se lleva el control de las cuotas. También había que cumplir con las exigencias del MEC.</p>
+          <p className="body-copy mt-6">Quiero presentarte a las personas con quienes trabajo en ABN.</p>
         </header>
         <div>
           {team.map(person => (
