@@ -4,7 +4,7 @@ import { getAllPosts } from '@/blog/posts';
 import { PageIntro } from '../PageLayout';
 import { pageMetadata } from '../page-metadata';
 
-export const metadata = pageMetadata('Notas sobre gestión, sistemas e IA', 'Notas de Anthony Bir sobre gestión, diseño de sistemas e IA: qué hicimos, qué aprendimos y por qué.', '/blog');
+export const metadata = pageMetadata('Notas sobre gestión, sistemas e IA', 'Aquí comparto lo que aprendo al dirigir el colegio, llevar la tesorería y desarrollar nuestros sistemas.', '/blog');
 
 export default function BlogPage() {
   const posts = getAllPosts();

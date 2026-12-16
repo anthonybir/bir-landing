@@ -2,7 +2,7 @@ import { pageMetadata } from '../page-metadata';
 import ContactForm from './ContactForm';
 import { WHATSAPP_URL } from '../WhatsAppFloat';
 
-export const metadata = pageMetadata('Contacto para sistemas de gestión e IA', 'Cuéntanos qué necesita tu organización. Contacta con Anthony Bir y ABN en Lambaré, Paraguay, para conversar sobre procesos, sistemas de gestión e IA.', '/contacto', 'ABN');
+export const metadata = pageMetadata('Contacto para sistemas de gestión e IA', 'Cuéntame qué necesitas resolver en tu organización. Puedes escribirme por correo, por WhatsApp o desde aquí.', '/contacto', 'ABN');
 
 export default function ContactoPage() {
   return (

@@ -2,25 +2,25 @@ import type { Metadata } from 'next';
 import { PageIntro } from '../PageLayout';
 import { WHATSAPP_EN_URL } from '../WhatsAppFloat';
 
+const description = 'I’m Anthony Bir. My team and I help families apply for temporary residency in Paraguay and explain each step in English.';
+
 export const metadata: Metadata = {
   title: {
     absolute: 'Paraguay Residency & Relocation Services | ABN · Agencia Bir Núñez',
   },
-  description:
-    'Paraguay temporary residency for English-speaking families, including translations, notarizations, Interpol and Migraciones filing.',
+  description,
   alternates: {
     canonical: '/en',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Paraguay Residency & Relocation Services | ABN',
-    description: 'Local residency support for English-speaking families in Paraguay.',
+    description,
     images: '/en/opengraph-image',
   },
   openGraph: {
     title: 'Paraguay Residency & Relocation Services | ABN · Agencia Bir Núñez',
-    description:
-      'Paraguay temporary residency for English-speaking families, including translations, notarizations, Interpol and Migraciones filing.',
+    description,
     url: '/en',
     locale: 'en_US',
     type: 'website',

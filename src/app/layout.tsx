@@ -33,17 +33,19 @@ const satoshi = localFont({
   weight: "400 700",
 });
 
+const homeDescription = 'Dirijo un colegio y llevo la tesorería de una red de iglesias en Paraguay. También desarrollo los sistemas que usamos a diario.';
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     template: '%s | Anthony Bir',
     default: SITE_TITLE,
   },
-  description: SITE_DESCRIPTION,
-  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION, images: ["/opengraph-image"] },
+  description: homeDescription,
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: homeDescription, images: ["/opengraph-image"] },
   openGraph: {
     title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
+    description: homeDescription,
     url: absoluteUrl(),
     siteName: "Anthony Bir",
     locale: "es_ES",

@@ -2,7 +2,7 @@ import { PageIntro, ContactClose } from '../PageLayout';
 import { pageMetadata } from '../page-metadata';
 import Link from 'next/link';
 
-export const metadata = pageMetadata('Inteligencia artificial para organizaciones en Paraguay', 'Integra IA en los procesos de tu organización con fuentes propias, permisos y revisión humana. Conoce los usos de ABN en gestión, tesorería y formación.', '/ia-gobernada', 'ABN');
+export const metadata = pageMetadata('Inteligencia artificial para organizaciones en Paraguay', 'Así usamos la IA para consultar cobros, clasificar gastos y preparar clases. Te cuento quién revisa cada propuesta.', '/ia-gobernada', 'ABN');
 
 const examples = [
   {
