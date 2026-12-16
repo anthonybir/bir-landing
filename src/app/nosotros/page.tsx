@@ -3,7 +3,7 @@ import JsonLd from '../JsonLd';
 import { ABN_ORGANIZATION } from '../site-information';
 import { pageMetadata } from '../page-metadata';
 
-export const metadata = pageMetadata('Equipo de sistemas e IA en Paraguay', 'Conoce a las personas con quienes trabajo en ABN y lo que hace cada una.', '/nosotros', 'ABN');
+export const metadata = pageMetadata('Conoce al equipo', 'Conoce a las personas con quienes trabajo en ABN y lo que hace cada una.', '/nosotros', 'ABN');
 
 const team = [
   { name: 'Anthony Bir', area: 'Dirección y sistemas', text: 'Presido el Consejo Administrativo de AENA y llevo la tesorería de IPU Paraguay. También desarrollo los sistemas que usamos en ambas organizaciones.' },
