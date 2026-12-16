@@ -12,9 +12,8 @@ export default function ContactoPage() {
         Cuéntame qué necesitas resolver.
       </h1>
       <p className="mt-8 max-w-xl font-sans text-base leading-relaxed text-gray-600">
-        Cuéntame qué está pasando en tu organización y dónde necesitas ayuda.
-        No hace falta que tengas una solución definida. A partir de ahí podemos
-        ver si ABN puede ayudar y por dónde empezar.
+        Puedes escribirme por WhatsApp, por correo o desde este formulario.
+        Si todavía no tienes claro qué necesitas, cuéntame qué está pasando.
       </p>
 
       <div className="mt-16 grid gap-12 md:grid-cols-[1.4fr_1fr] md:gap-16">
@@ -41,12 +40,11 @@ export default function ContactoPage() {
           </div>
 
           <div>
-            <p className="label-caps mb-3">Qué esperar</p>
-            <ul className="space-y-3 font-sans text-base leading-relaxed text-gray-600">
-              <li>Revisamos qué necesita tu organización.</li>
-              <li>Acordamos el alcance antes de empezar.</li>
-              <li>Si ABN no es la mejor opción, te lo diremos.</li>
-            </ul>
+            <p className="label-caps mb-3">Antes de empezar</p>
+            <p className="font-sans text-base leading-relaxed text-gray-600">
+              Revisamos juntos lo que necesitas y acordamos el alcance del trabajo.
+              Si creemos que ABN no es la mejor opción para tu organización, te lo diremos.
+            </p>
           </div>
 
           <div>
