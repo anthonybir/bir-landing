@@ -24,11 +24,11 @@ export default function BlogPage() {
               className="journal-entry"
               aria-labelledby={`post-${p.slug}`}
             >
-              <Image src={p.lead.src} alt={p.lead.alt} width={p.leadSize.width} height={p.leadSize.height} className="journal-entry-image" sizes="(min-width: 900px) 480px, 100vw" />
+              <Image src={p.lead.src} alt={p.lead.alt} width={p.leadSize.width} height={p.leadSize.height} className="journal-entry-image" sizes="(min-width: 1264px) 640px, (min-width: 900px) 55vw, 100vw" />
               <div className="min-w-0">
                 <p className="label-caps">{p.tag}</p>
                 <h2 id={`post-${p.slug}`} className="text-gray-900">{p.title}</h2>
-                <p className="mt-3 font-sans text-base leading-relaxed text-gray-600">
+                <p className="body-copy mt-3">
                   {p.description}
                 </p>
                 <div className="mt-auto flex flex-wrap items-center gap-2 pt-6 font-sans text-xs text-gray-600">

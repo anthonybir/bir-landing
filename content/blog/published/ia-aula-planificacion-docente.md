@@ -4,15 +4,11 @@ Hay que ordenar el currículo, preparar materiales, pensar actividades, redactar
 
 En **Nuevas Alturas**, la escuela de **AENA**, construimos **Aula** para ordenar ese trabajo. Después incorporamos inteligencia artificial a la planificación.
 
-Lo hicimos con una regla simple: **la IA propone y el docente decide**.
-
 ## Nada se publica solo
 
 La IA prepara un borrador. El docente lo lee, lo ajusta y lo aprueba.
 
 Si faltan datos necesarios, el sistema detiene la aprobación y explica qué falta. Nada se vuelve oficial ni llega a coordinación o a una familia sin una decisión humana.
-
-La IA puede acelerar el primer paso. El criterio profesional sigue en manos del docente.
 
 ![El panel de planificación organiza el trabajo del docente en una ruta clara: del plan anual al borrador semanal con IA y la exportación final.](/blog/ia-aula-planificacion-docente/hub-docente.png)
 
@@ -72,11 +68,3 @@ La IA puede ayudar a redactar un informe pedagógico. No puede publicarlo.
 La dirección revisa, edita y aprueba cada informe. El texto final no incluye notas sueltas, lenguaje administrativo, razonamiento interno de la IA ni marcadores técnicos.
 
 La familia recibe una devolución clara y respetuosa.
-
-## La persona aprueba
-
-En Aula, la IA no aprueba nada. Prepara el primer borrador y quita trabajo repetido.
-
-El currículo del MEC sigue siendo la fuente. La institución ve dónde intervino la IA. El docente revisa el resultado y decide si se publica.
-
-La herramienta ahorra tiempo. La responsabilidad sigue siendo de la persona que aprueba.

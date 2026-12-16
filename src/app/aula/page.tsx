@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { PageIntro, ContactClose } from '../PageLayout';
+import { PageIntro } from '../PageLayout';
 import ProductGallery from '../ProductGallery';
 import { pageMetadata } from '../page-metadata';
 
@@ -16,7 +16,7 @@ export default function AulaPage() {
       <section className="page-container page-section" aria-label="Aula en uso">
         <ProductGallery system="aula" priority />
       </section>
-      <section className="page-container" aria-label="Cómo se organiza el trabajo">
+      <section className="page-container page-section" aria-label="Cómo se organiza el trabajo">
         <div className="editorial-grid">
           <article className="editorial-item">
             <h2 className="display section-title">El material de cada curso</h2>
@@ -29,7 +29,6 @@ export default function AulaPage() {
         </div>
         <Link href="/casos#iba" className="link-quiet mt-6 inline-block font-sans text-base">Conocer el caso del IBA</Link>
       </section>
-      <ContactClose title="¿Cómo preparan las clases en tu institución?">Cuéntame qué parte les lleva más tiempo a tus docentes.</ContactClose>
     </>
   );
 }

@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import JsonLd from '../JsonLd';
 import { ABN_ORGANIZATION } from '../site-information';
-import { PageIntro, ContactClose } from '../PageLayout';
 import { pageMetadata } from '../page-metadata';
 
 export const metadata = pageMetadata('Equipo de sistemas e IA en Paraguay', 'Dirección, sistemas, pedagogía, derecho y finanzas. Un equipo con experiencia directa en las operaciones que presenta como casos.', '/nosotros', 'ABN');
@@ -17,15 +16,22 @@ export default function NosotrosPage() {
   return (
     <>
       <JsonLd data={{ '@context': 'https://schema.org', ...ABN_ORGANIZATION }} />
-      <PageIntro label="ABN · Equipo" title="Quiénes somos">
-        <p>Cuando desarrollamos el sistema del colegio, tuvimos que entender cómo prepara una clase un docente y cómo se lleva el control de las cuotas. También había que cumplir con las exigencias del MEC.</p>
-        <p>En ABN cada uno de nosotros se ocupa de una parte de ese trabajo.</p>
-      </PageIntro>
-      <section className="page-container" aria-label="Equipo">
-        <div className="editorial-grid">{team.map(person => <article key={person.name} className="editorial-item"><p className="label-caps">{person.area}</p><h2 className="display section-title">{person.name}</h2><p className="body-copy">{person.text}</p></article>)}</div>
-        <Link href="/casos" className="link-quiet mt-8 inline-block">Conoce nuestro trabajo ↗</Link>
+      <section className="page-container team" aria-labelledby="team-title">
+        <header>
+          <h1 id="team-title" className="display display-hero">Quiénes somos</h1>
+          <p className="body-copy mt-6">Cuando desarrollamos el sistema del colegio, tuvimos que entender cómo prepara una clase un docente y cómo se lleva el control de las cuotas. También había que cumplir con las exigencias del MEC.</p>
+        </header>
+        <div>
+          {team.map(person => (
+            <article key={person.name} className="team-member">
+              <h2 className="display section-title">{person.name}</h2>
+              <p className="mt-2 font-sans text-sm font-semibold">{person.area}</p>
+              <p className="body-copy mt-3">{person.text}</p>
+            </article>
+          ))}
+          <Link href="/casos" className="link-quiet">Conoce nuestro trabajo</Link>
+        </div>
       </section>
-      <ContactClose title="Hablemos de tu organización.">Cuéntame dónde necesita ayuda tu equipo.</ContactClose>
     </>
   );
 }
