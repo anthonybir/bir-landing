@@ -266,8 +266,8 @@ a[href^="https://"][target="_blank"]::after { content: "\00a0↗" / ""; }
   cursor: pointer;
 }
 .nav-item { color: var(--gray-600); }
-.nav-item:hover, .nav-item:has(.nav-current-mark), .nav-item[aria-expanded="true"] { color: var(--gray-900); font-weight: 500; }
-.nav-item[aria-expanded="true"] svg { transform: rotate(180deg); }
+.nav-item:hover, .nav-item:has(.nav-current-mark), .abn-menu[open] > summary { color: var(--gray-900); font-weight: 500; }
+.abn-menu[open] > summary svg { transform: rotate(180deg); }
 .nav-contact { font-weight: 500; }
 .nav-contact[aria-current], .abn-links a[aria-current], .abn-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .abn-links a { min-height: 2.75rem; }
@@ -275,11 +275,11 @@ a[href^="https://"][target="_blank"]::after { content: "\00a0↗" / ""; }
   .nav-contact { padding: 0.45rem 1rem; border: 1px solid var(--gray-500); }
   .nav-contact:hover { background: var(--gray-100); }
   .site-links { height: 100%; }
-  .abn-menu { position: relative; height: 100%; display: flex; align-items: center; }
+  .abn-menu { position: relative; }
   .abn-links a { min-height: 3.25rem; }
   .abn-links {
     position: absolute;
-    top: 100%;
+    top: calc(50% + 2.5rem);
     left: -1.25rem;
     width: 15rem;
     max-height: calc(100dvh - 5rem);
@@ -301,7 +301,7 @@ a[href^="https://"][target="_blank"]::after { content: "\00a0↗" / ""; }
     padding: 0.5rem 2rem 1rem;
     border-block: 1px solid var(--gray-200);
   }
-  .site-links.mobile-menu { display: block; }
+  .mobile-menu[open] + .site-links { display: block; animation: menu-open var(--duration-base) var(--ease-standard); }
   .nav-item, .nav-contact { width: 100%; min-height: 3rem; color: var(--gray-900); }
   .nav-item:has(.nav-current-mark) { text-decoration: underline; text-underline-offset: 4px; }
   .site-links .nav-current-mark { display: none; }
@@ -411,9 +411,12 @@ textarea.field-input {
    ============================================================ */
 
 /* Mobile menu opens with a short settle; closing is immediate. */
-.mobile-menu { animation: menu-open var(--duration-base) var(--ease-standard); }
+.site-nav summary { list-style: none; cursor: pointer; }
+.site-nav summary::-webkit-details-marker { display: none; }
+.mobile-menu:not([open]) path:last-child,
+.mobile-menu[open] path:first-child { display: none; }
 @keyframes menu-open { from { opacity: 0; transform: translateY(-4px); } }
-.menu-toggle[aria-expanded="true"] path {
+.mobile-menu[open] path:last-child {
   transform-box: fill-box;
   transform-origin: center;
   animation: icon-turn var(--duration-base) var(--ease-standard);
